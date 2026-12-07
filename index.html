@@ -6,30 +6,32 @@
 <meta name="description" content="EgyStore — متجر مصر للتطبيقات والألعاب: أندرويد و iOS وويندوز وهواوي ولينكس، وقسم خاص بالتطبيقات المصرية والعربية.">
 <meta name="theme-color" content="#0B1F3A">
 <title>EgyStore — متجر مصر للتطبيقات والألعاب</title>
-<link rel="icon" type="image/svg+xml" href="assets/logo/egy-store-icon.svg?v=1.0.1">
-<link rel="stylesheet" href="css/style.css?v=1.0.1">
+<link rel="icon" type="image/svg+xml" href="assets/logo/egy-store-icon.svg?v=1.0.2">
+<link rel="stylesheet" href="css/style.css?v=1.0.2">
 </head>
 <body>
 
 <!-- ============ Header ============ -->
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="#home" aria-label="EgyStore الرئيسية">
-      <img src="assets/logo/egy-store-icon.svg?v=1.0.1" alt="شعار EgyStore">
-      <span class="brand-text"><b>Egy<span>Store</span></b><small>متجر مصر</small></span>
-    </a>
+    <!-- الصف الأول: الشعار + البحث + زر الإضافة -->
+    <div class="header-top">
+      <a class="brand" href="#home" aria-label="EgyStore الرئيسية">
+        <img src="assets/logo/egy-store-icon.svg?v=1.0.2" alt="شعار EgyStore">
+        <span class="brand-text"><b>Egy<span>Store</span></b><small>متجر مصر</small></span>
+      </a>
 
-    <button class="menu-toggle" id="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
-
-    <nav class="main-nav" id="main-nav" aria-label="الأقسام"></nav>
-
-    <div class="header-actions">
-      <label class="search-box">
-        <span aria-hidden="true">🔍</span>
-        <input type="search" id="site-search" placeholder="ابحث عن تطبيق أو لعبة..." aria-label="البحث في المتجر">
-      </label>
-      <button class="btn-gold" id="open-submit">أضف تطبيقك <span aria-hidden="true">＋</span></button>
+      <div class="header-actions">
+        <label class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="site-search" placeholder="ابحث عن تطبيق أو لعبة..." aria-label="البحث في المتجر">
+        </label>
+        <button class="btn-gold" id="open-submit">أضف تطبيقك <span aria-hidden="true">＋</span></button>
+      </div>
     </div>
+
+    <!-- الصف الثاني: شريط تنقّل ثابت تحت البحث -->
+    <nav class="main-nav" id="main-nav" aria-label="الأقسام"></nav>
   </div>
 </header>
 
@@ -65,7 +67,7 @@
         <div class="float-card fc-3">🪟<small>ويندوز</small></div>
         <div class="float-card fc-4">🌸<small>هواوي</small></div>
         <div class="float-card fc-5">🐧<small>لينكس</small></div>
-        <img class="hero-logo" src="assets/logo/egy-store-logo.svg?v=1.0.1" alt="شعار EgyStore">
+        <img class="hero-logo" src="assets/logo/egy-store-logo.svg?v=1.0.2" alt="شعار EgyStore">
       </div>
     </div>
   </section>
@@ -162,7 +164,7 @@
   <div class="wrap footer-grid">
     <div>
       <a class="brand" href="#home">
-        <img src="assets/logo/egy-store-icon.svg?v=1.0.1" alt="شعار EgyStore">
+        <img src="assets/logo/egy-store-icon.svg?v=1.0.2" alt="شعار EgyStore">
         <span class="brand-text"><b>Egy<span>Store</span></b><small>متجر مصر للتطبيقات والألعاب</small></span>
       </a>
       <p class="footer-desc">منصة عربية تجمع التطبيقات والألعاب الموثّقة لكل المنصات، مع قسم خاص يدعم الإبداع المحلي.</p>
@@ -235,7 +237,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=1.0.1"></script>
-<script src="js/app.js?v=1.0.1"></script>
+<script src="js/data.js?v=1.0.2"></script>
+<script src="js/app.js?v=1.0.2"></script>
 </body>
 </html>

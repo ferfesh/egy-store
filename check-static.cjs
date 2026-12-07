@@ -52,6 +52,7 @@ const cats = new Set(APPS.map((a) => a.cat));
 check('كل المنصات الخمس موجودة', ['android','ios','windows','huawei','linux'].every((c) => cats.has(c)), Array.from(cats).join(', '));
 check('قسم Egy Store populated (' + APPS.filter((a) => a.egy).length + ')', APPS.filter((a) => a.egy).length >= 10);
 check('SECTIONS تحتوي الأقسام السبعة', SECTIONS.length === 7 && SECTIONS.some((s) => s.key === 'egy'));
+check('ترتيب الأقسام: الكل ← إيجي ستور ← أندرويد', SECTIONS[0].key === 'home' && SECTIONS[1].key === 'egy' && SECTIONS[2].key === 'android');
 check('countBySection تعمل', countBySection('home') === APPS.length && countBySection('egy') === APPS.filter((a) => a.egy).length);
 check('تقييمات كل التطبيقات داخل 0–5', APPS.every((a) => a.rating >= 0 && a.rating <= 5));
 const untranslated = APPS.filter((a) => !APP_TRANSLATIONS[a.id] || !APP_TRANSLATIONS[a.id].desc || !APP_TRANSLATIONS[a.id].tags);

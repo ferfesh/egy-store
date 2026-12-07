@@ -5,17 +5,17 @@
  * يُستخدم في المتصفح كمتغير عام، وفي Node عبر module.exports (بطارية الفحص).
  */
 
-const APP_VERSION = '1.0.4';
+const APP_VERSION = '1.0.5';
 if (typeof window !== 'undefined') window.APP_VERSION = APP_VERSION;
 
 const SECTIONS = [
   { key: 'home',    label: 'الرئيسية',   icon: '🏠' },
+  { key: 'egy',     label: 'Egy Store',  icon: '🇪🇬' },
   { key: 'android', label: 'أندرويد',    icon: '🤖' },
   { key: 'ios',     label: 'iOS',        icon: '🍎' },
   { key: 'windows', label: 'ويندوز',     icon: '🪟' },
   { key: 'huawei',  label: 'هواوي',      icon: '🌸' },
-  { key: 'linux',   label: 'لينكس',      icon: '🐧' },
-  { key: 'egy',     label: 'Egy Store',  icon: '🇪🇬' }
+  { key: 'linux',   label: 'لينكس',      icon: '🐧' }
 ];
 
 const PLATFORM_LABELS = {

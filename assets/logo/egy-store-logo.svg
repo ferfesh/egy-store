@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" width="560" height="140" role="img" aria-labelledby="t d">
   <title id="t">EgyStore — الشعار الرسمي</title>
-  <desc id="d">شعار متجر مصر: أيقونة تطبيق كحلية ذهبية بخط E على شكل هرم، مع كلمة EgyStore وعبارة متجر مصر للتطبيقات والألعاب</desc>
+  <desc id="d">شعار متجر مصر: App tile with a golden E shaped like a pyramid, the EgyStore wordmark and the tagline Egypt's App &amp; Games Store</desc>
   <defs>
     <linearGradient id="tileL" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#102C4E"/>
@@ -40,9 +40,9 @@
   </text>
   <rect x="138" y="86" width="252" height="3" rx="1.5" fill="url(#ruleL)"/>
 
-  <text x="392" y="112" direction="rtl" text-anchor="start"
+  <text x="392" y="112" text-anchor="start"
         font-family="'Cairo','Tajawal','Segoe UI',system-ui,sans-serif"
-        font-size="19" font-weight="600" fill="#8FB3C7">
-    متجر مصر للتطبيقات والألعاب
+        font-size="18" font-weight="600" fill="#8FB3C7">
+    Egypt's App &amp; Games Store
   </text>
 </svg>

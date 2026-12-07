@@ -5,7 +5,7 @@
  * يُستخدم في المتصفح كمتغير عام، وفي Node عبر module.exports (بطارية الفحص).
  */
 
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.0.3';
 if (typeof window !== 'undefined') window.APP_VERSION = APP_VERSION;
 
 const SECTIONS = [
@@ -92,6 +92,59 @@ function countBySection(key) {
   return APPS.filter(a => a.cat === key).length;
 }
 
+/** الترجمة الإنجليزية للتطبيقات: وصف + وسوم (الاسم والمطور بالإنجليزية موجودان بالفعل) */
+const APP_TRANSLATIONS = {
+  'whatsapp':      { desc: 'Free messaging and video calls with contacts worldwide, including groups and status updates.', tags: ['Messaging','Communication','Free'] },
+  'youtube':       { desc: 'Watch millions of videos, subscribe to your favourite channels and discover Arabic and global content.', tags: ['Video','Entertainment','Education'] },
+  'instagram':     { desc: 'Share moments through photos and videos, follow Arab creators and explore Reels.', tags: ['Photos','Social'] },
+  'tiktok':        { desc: 'Short, creative videos with effects, music and trending Arabic clips.', tags: ['Video','Entertainment','Music'] },
+  'google-maps':   { desc: 'Accurate navigation, live traffic and nearby places with user reviews.', tags: ['Maps','Navigation','Travel'] },
+  'spotify':       { desc: 'Stream millions of songs, podcasts and Arabic and international playlists.', tags: ['Music','Podcasts'] },
+  'netflix':       { desc: 'Series, films and originals in Arabic and worldwide, with offline downloads.', tags: ['Films','Series','Entertainment'] },
+  'gmail':         { desc: 'Your email with smart search, attachments and automatic inbox organisation.', tags: ['Email','Productivity'] },
+  'facebook':      { desc: 'Connect with friends and family, follow pages, groups and news.', tags: ['Social','News'] },
+  'shazam':        { desc: 'Identify the song you are hearing in seconds and add it to your playlist.', tags: ['Music','Utilities'] },
+  'duolingo':      { desc: 'Learn a new language with short, fun lessons and daily challenges.', tags: ['Education','Languages'] },
+  'capcut':        { desc: 'Powerful video editor with effects, trimming, captions and ready-made templates.', tags: ['Editing','Video','Creative'] },
+  'apple-music':   { desc: 'Ad-free music with editor-curated playlists, radio and weekly discoveries.', tags: ['Music','Subscription'] },
+  'x':             { desc: 'Follow news and public conversations as they happen in Egypt and around the world.', tags: ['News','Social'] },
+  'telegram':      { desc: 'Fast, secure messaging with large groups, channels and unlimited cloud storage.', tags: ['Messaging','Privacy'] },
+  'discord':       { desc: 'Voice and text spaces for communities and gaming with custom servers.', tags: ['Gaming','Communities'] },
+  'lightroom':     { desc: 'Professional photo editing with colour, lighting and presets synced across devices.', tags: ['Photography','Editing'] },
+  'skype':         { desc: 'Voice and video calls and messages with low international rates.', tags: ['Calls','Communication'] },
+  'procreate':     { desc: 'Professional digital painting for iPad with custom brushes and near-unlimited layers.', tags: ['Drawing','Creative'] },
+  'goodnotes':     { desc: 'Handwritten notes and document organisation with searchable text.', tags: ['Education','Productivity'] },
+  'vscode':        { desc: 'Lightweight yet powerful code editor with wide language support, extensions and built-in debugging.', tags: ['Coding','Productivity','Free'] },
+  'office365':     { desc: 'Word, Excel, PowerPoint and Outlook with cloud storage and real-time collaboration.', tags: ['Office','Productivity','Subscription'] },
+  'chrome':        { desc: 'Fast, secure browser with synced bookmarks, extensions and phishing protection.', tags: ['Browser','Internet','Free'] },
+  'vlc':           { desc: 'Free media player that plays nearly every format without extra codecs.', tags: ['Video','Player','Free'] },
+  'photoshop':     { desc: 'Professional image and graphic editing with layers and AI-powered tools.', tags: ['Design','Editing','Subscription'] },
+  '7zip':          { desc: 'High-compression file archiving for 7z, ZIP, RAR and ISO formats.', tags: ['Utilities','Compression','Free'] },
+  'terminal':      { desc: 'Modern terminal with tabs, PowerShell, CMD and WSL support plus full customisation.', tags: ['Coding','Utilities','Free'] },
+  'appgallery':    { desc: 'Huawei’s official app store with verified apps and secure updates.', tags: ['Store','Apps'] },
+  'petals':        { desc: 'Smart search and a fast browser with news, images, video and maps.', tags: ['Search','Browser'] },
+  'huawei-music':  { desc: 'Cloud music library with recommended playlists, offline playback and high-quality audio.', tags: ['Music','Cloud'] },
+  'huawei-video':  { desc: 'Films, series and exclusive content with downloads and multi-screen viewing.', tags: ['Video','Entertainment'] },
+  'huawei-health': { desc: 'Track steps, sleep and heart rate with guided workouts and watch sync.', tags: ['Health','Fitness'] },
+  'gimp':          { desc: 'Open-source image editor with layers, filters and professional drawing tools, completely free.', tags: ['Design','Open Source','Free'] },
+  'libreoffice':   { desc: 'A complete, free office suite compatible with Microsoft Office formats.', tags: ['Office','Open Source','Free'] },
+  'firefox':       { desc: 'Privacy-focused browser with built-in tracking protection and cross-device sync.', tags: ['Browser','Privacy','Free'] },
+  'krita':         { desc: 'Open-source digital painting with custom brushes and natural media emulation.', tags: ['Drawing','Creative','Free'] },
+  'audacity':      { desc: 'Multi-track audio recording and editing with effects and noise reduction.', tags: ['Audio','Editing','Free'] },
+  'misr-now':      { desc: 'News from Egypt and the Arab world in one place, with live coverage and custom alerts.', tags: ['News','Egypt','Daily'] },
+  'delivery-misr': { desc: 'Order from Egyptian restaurants and shops and track your delivery live with secure payment.', tags: ['Delivery','Shopping','Egypt'] },
+  'pharmacy':      { desc: 'Find nearby pharmacies and check medicine availability with dose reminders.', tags: ['Health','Pharmacy','Egypt'] },
+  'metro-cairo':   { desc: 'Cairo metro map, stations and train times with ticket and journey planning.', tags: ['Transport','Maps','Cairo'] },
+  'weather-egypt': { desc: 'Accurate forecasts for every Egyptian governorate with dust, heat and rain alerts.', tags: ['Weather','Egypt','Utilities'] },
+  'nile-news':     { desc: 'Daily Arabic news bulletin with interviews, analysis and event coverage.', tags: ['News','Arabic','Daily'] },
+  'cairo-map':     { desc: 'Detailed street map of Cairo with landmarks, services and walking navigation.', tags: ['Maps','Travel','Cairo'] },
+  'pharaoh-rush':  { desc: 'An Egyptian adventure through the Giza pyramids with pharaonic puzzles and daily rewards.', tags: ['Games','Adventure','Egypt'] },
+  'souk-masry':    { desc: 'A marketplace connecting Egyptian sellers and buyers with ratings and direct chat.', tags: ['Shopping','Commerce','Egypt'] },
+  'tajweed':       { desc: 'Quran recitation with proper tajweed, simple tafsir and offline downloads.', tags: ['Quran','Islamic','Education'] },
+  'myschool':      { desc: 'Track grades, homework and timetables for students and parents.', tags: ['Education','School','Egypt'] },
+  'made-in-egypt': { desc: 'An interactive directory of Egyptian products and manufacturers with a map and contacts.', tags: ['Industry','Egypt','Directory'] }
+};
+
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { APP_VERSION, APPS, SECTIONS, PLATFORM_LABELS, countBySection };
+  module.exports = { APP_VERSION, APPS, SECTIONS, PLATFORM_LABELS, APP_TRANSLATIONS, countBySection };
 }

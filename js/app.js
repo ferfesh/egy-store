@@ -1,14 +1,17 @@
 /**
- * EgyStore — منطق الواجهة
- * يعتمد بالكامل على js/data.js كمصدر للبيانات.
+ * EgyStore — منطق الواجهة (ثنائي اللغة)
+ * يعتمد على js/data.js كمصدر بيانات وjs/i18n.js للترجمة.
  */
 (function () {
   'use strict';
 
   const $  = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const t  = (key, vars) => window.I18N.t(key, vars);
+  const isAr = () => window.I18N.getLang() === 'ar';
 
   const state = { section: 'home', query: '', sort: 'popular', egyOnly: false };
+  let currentAppId = null;
 
   /* ---------- helpers ---------- */
   function esc(value) {
@@ -26,9 +29,15 @@
   function formatMillions(n) {
     return n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : Math.round(n / 1e3) + 'K';
   }
-  function sectionLabel(key) {
-    const s = SECTIONS.find((x) => x.key === key);
-    return s ? s.label : 'الكل';
+  function appName(a) { return isAr() ? a.ar : a.name; }
+  function appDev(a)  { return isAr() ? a.devAr : a.dev; }
+  function appDesc(a) {
+    const en = APP_TRANSLATIONS[a.id];
+    return isAr() ? a.desc : (en && en.desc ? en.desc : a.desc);
+  }
+  function appTags(a) {
+    const en = APP_TRANSLATIONS[a.id];
+    return isAr() ? a.tags : (en && en.tags ? en.tags : a.tags);
   }
   function toast(message) {
     const el = $('#toast');
@@ -42,34 +51,32 @@
   function renderNav() {
     $('#main-nav').innerHTML = SECTIONS.map((s) =>
       `<button class="nav-btn${s.key === state.section ? ' active' : ''}" data-section="${s.key}">
-        <span class="ico">${s.icon}</span>${esc(s.label)}
+        <span class="ico">${s.icon}</span>${esc(t('nav.' + s.key))}
       </button>`
     ).join('');
 
     $('#footer-links').innerHTML = SECTIONS.filter((s) => s.key !== 'home').map((s) =>
-      `<button class="link-btn" data-section="${s.key}">${esc(s.label)}</button>`
+      `<button class="link-btn" data-section="${s.key}">${esc(t('nav.' + s.key))}</button>`
     ).join('');
   }
 
   function renderCategories() {
-    const keys = SECTIONS.filter((s) => s.key !== 'home');
-    $('#category-grid').innerHTML = keys.map((s) => {
-      const count = countBySection(s.key);
-      return `<button class="cat-card${s.key === 'egy' ? ' egy' : ''}" data-section="${s.key}">
+    $('#category-grid').innerHTML = SECTIONS.filter((s) => s.key !== 'home').map((s) =>
+      `<button class="cat-card${s.key === 'egy' ? ' egy' : ''}" data-section="${s.key}">
         <span class="ci">${s.icon}</span>
-        <b>${esc(s.label)}</b>
-        <small>${count} تطبيق متاح</small>
-      </button>`;
-    }).join('');
+        <b>${esc(t('nav.' + s.key))}</b>
+        <small>${countBySection(s.key)} ${esc(t('cat.count'))}</small>
+      </button>`
+    ).join('');
   }
 
   function renderStats() {
     const totalDownloads = APPS.reduce((sum, a) => sum + parseDownloads(a.downloads), 0);
     const stats = [
-      [APPS.length + '+', 'تطبيق ولعبة موثّقة'],
-      [countBySection('egy') + '+', 'تطبيق مصري معتمد'],
-      ['5', 'منصات مدعومة'],
-      [formatMillions(totalDownloads) + '+', 'تحميل شهري']
+      [APPS.length + '+', t('stat.apps')],
+      [countBySection('egy') + '+', t('stat.egy')],
+      ['5', t('stat.platforms')],
+      [formatMillions(totalDownloads) + '+', t('stat.downloads')]
     ];
     $('#hero-stats').innerHTML = stats.map(([n, l]) =>
       `<div class="stat"><b>${n}</b><span>${l}</span></div>`
@@ -82,9 +89,8 @@
   }
 
   function renderChips() {
-    const chips = [{ key: 'home', label: 'الكل' }].concat(SECTIONS.filter((s) => s.key !== 'home'));
-    $('#filter-chips').innerHTML = chips.map((s) =>
-      `<button class="chip${s.key === state.section ? ' active' : ''}" data-section="${s.key}">${esc(s.label)}</button>`
+    $('#filter-chips').innerHTML = [{ key: 'home' }].concat(SECTIONS.filter((s) => s.key !== 'home')).map((s) =>
+      `<button class="chip${s.key === state.section ? ' active' : ''}" data-section="${s.key}">${esc(t('nav.' + s.key))}</button>`
     ).join('');
   }
 
@@ -93,18 +99,18 @@
       <div class="app-top">
         <div class="app-icon">${esc(a.icon)}</div>
         <div class="app-title">
-          <h3 class="app-name">${esc(a.ar)} <span style="font-size:11px;color:var(--mut);font-weight:600">${esc(a.name)}</span></h3>
-          <p class="app-dev">${esc(a.devAr)} · ${esc(a.version)}</p>
+          <h3 class="app-name">${esc(appName(a))} <span class="app-name-en">${esc(isAr() ? a.name : a.ar)}</span></h3>
+          <p class="app-dev">${esc(appDev(a))} · ${esc(a.version)}</p>
           <div class="app-badges">
-            <span class="badge platform">${esc(PLATFORM_LABELS[a.cat])}</span>
-            ${a.egy ? '<span class="badge egy-badge">🇪🇬 Egy Store</span>' : ''}
-            ${a.verified ? '<span class="badge verified">✓ موثّق</span>' : ''}
+            <span class="badge platform">${esc(t('nav.' + a.cat))}</span>
+            ${a.egy ? `<span class="badge egy-badge">${esc(t('badge.egy'))}</span>` : ''}
+            ${a.verified ? `<span class="badge verified">${esc(t('badge.verified'))}</span>` : ''}
           </div>
         </div>
       </div>
-      <p class="app-desc">${esc(a.desc)}</p>
+      <p class="app-desc">${esc(appDesc(a))}</p>
       <div class="app-foot">
-        <span class="rating">★ ${a.rating.toFixed(1)} <span style="color:var(--mut);font-weight:400">(${a.reviews.toLocaleString('en-US')})</span></span>
+        <span class="rating">★ ${a.rating.toFixed(1)} <span class="reviews">(${a.reviews.toLocaleString('en-US')})</span></span>
         <span class="dl">⬇ ${esc(a.downloads)}</span>
       </div>
     </article>`;
@@ -115,13 +121,15 @@
 
     if (state.section === 'egy') list = list.filter((a) => a.egy);
     else if (state.section !== 'home') list = list.filter((a) => a.cat === state.section);
-
     if (state.egyOnly) list = list.filter((a) => a.egy);
 
     const q = state.query.trim().toLowerCase();
     if (q) {
-      list = list.filter((a) => [a.name, a.ar, a.dev, a.devAr, a.desc, ...a.tags]
-        .join(' ').toLowerCase().includes(q));
+      list = list.filter((a) => [
+        a.name, a.ar, a.dev, a.devAr, a.desc,
+        (APP_TRANSLATIONS[a.id] || {}).desc || '',
+        ...a.tags, ...((APP_TRANSLATIONS[a.id] || {}).tags || [])
+      ].join(' ').toLowerCase().includes(q));
     }
 
     const sorters = {
@@ -129,7 +137,7 @@
       rating:  (a, b) => b.rating - a.rating,
       reviews: (a, b) => b.reviews - a.reviews,
       newest:  (a, b) => String(b.updated).localeCompare(String(a.updated)),
-      name:    (a, b) => a.ar.localeCompare(b.ar, 'ar')
+      name:    (a, b) => appName(a).localeCompare(appName(b), isAr() ? 'ar' : 'en')
     };
     list.sort(sorters[state.sort] || sorters.popular);
     return list;
@@ -141,16 +149,16 @@
     const count = $('#result-count');
 
     if (state.section === 'egy' || state.egyOnly) {
-      title.textContent = 'Egy Store — إبداع مصري';
-      sub.textContent = 'تطبيقات وألعاب مصرية وعربية تمت مراجعتها واعتمادها.';
+      title.textContent = t('catalog.egyTitle');
+      sub.textContent = t('catalog.egySub');
     } else if (state.section === 'home') {
-      title.textContent = 'كل التطبيقات والألعاب';
-      sub.textContent = 'مجموعة مختارة وموثّقة من كل المنصات.';
+      title.textContent = t('catalog.title');
+      sub.textContent = t('catalog.sub');
     } else {
-      title.textContent = sectionLabel(state.section) + ' — ' + countBySection(state.section) + ' تطبيق';
-      sub.textContent = 'تطبيقات وألعاب موثّقة لمستخدمي ' + sectionLabel(state.section) + '.';
+      title.textContent = t('catalog.platformTitle', { name: t('nav.' + state.section), count: countBySection(state.section) });
+      sub.textContent = t('catalog.platformSub', { name: t('nav.' + state.section) });
     }
-    count.textContent = list.length + ' نتيجة';
+    count.textContent = t('catalog.results', { count: list.length });
   }
 
   function renderApps() {
@@ -168,6 +176,20 @@
     $('#egy-toggle').checked = state.egyOnly || state.section === 'egy';
   }
 
+  function updateVersion() {
+    $('#version').textContent = t('footer.version', { version: window.APP_VERSION || '1.0.0' });
+  }
+
+  function renderAll() {
+    renderNav();
+    renderCategories();
+    renderStats();
+    renderEgySpotlight();
+    renderChips();
+    renderApps();
+    updateVersion();
+  }
+
   /* ---------- interactions ---------- */
   function setSection(key, scroll) {
     state.section = key;
@@ -180,40 +202,43 @@
   function openApp(id) {
     const a = APPS.find((x) => x.id === id);
     if (!a) return;
+    currentAppId = id;
 
     const icon = $('#modal-icon');
     icon.textContent = a.icon;
     icon.style.setProperty('--app-color', a.color);
-    $('#modal-title').textContent = a.ar;
-    $('#modal-sub').textContent = a.name + ' — ' + a.devAr;
+    $('#modal-title').textContent = appName(a);
+    $('#modal-sub').textContent = (isAr() ? a.name : a.ar) + ' — ' + appDev(a);
     $('#modal-badges').innerHTML =
-      `<span class="badge platform">${esc(PLATFORM_LABELS[a.cat])}</span>` +
-      (a.egy ? '<span class="badge egy-badge">🇪🇬 Egy Store</span>' : '') +
-      (a.verified ? '<span class="badge verified">✓ موثّق</span>' : '');
-    $('#modal-desc').textContent = a.desc;
+      `<span class="badge platform">${esc(t('nav.' + a.cat))}</span>` +
+      (a.egy ? `<span class="badge egy-badge">${esc(t('badge.egy'))}</span>` : '') +
+      (a.verified ? `<span class="badge verified">${esc(t('badge.verified'))}</span>` : '');
+    $('#modal-desc').textContent = appDesc(a);
 
     const meta = [
-      ['الإصدار', a.version], ['الحجم', a.size], ['التقييم', '★ ' + a.rating.toFixed(1)],
-      ['التحميلات', a.downloads], ['آخر تحديث', a.updated], ['المطور', a.devAr]
+      [t('meta.version'), a.version], [t('meta.size'), a.size],
+      [t('meta.rating'), '★ ' + a.rating.toFixed(1)], [t('meta.downloads'), a.downloads],
+      [t('meta.updated'), a.updated], [t('meta.developer'), appDev(a)]
     ];
     $('#modal-meta').innerHTML = meta.map(([k, v]) =>
       `<div class="meta"><small>${esc(k)}</small><b>${esc(v)}</b></div>`
     ).join('');
-    $('#modal-tags').innerHTML = a.tags.map((t) => `<span class="tag">#${esc(t)}</span>`).join('');
+    $('#modal-tags').innerHTML = appTags(a).map((tag) => `<span class="tag">#${esc(tag)}</span>`).join('');
 
-    $('#fav-btn').textContent = '☆ أضف للمفضلة';
+    $('#fav-btn').textContent = t('modal.fav');
     $('#modal').hidden = false;
     document.body.style.overflow = 'hidden';
-    $('#install-btn').onclick = () => toast('سيتم فتح «' + a.ar + '» بعد ربط المتجر بمصدر التطبيق');
+    $('#install-btn').onclick = () => toast(t('toast.install', { name: appName(a) }));
     $('#fav-btn').onclick = (e) => {
-      e.target.textContent = '★ تمت الإضافة للمفضلة';
-      toast('أُضيف «' + a.ar + '» إلى المفضلة');
+      e.target.textContent = t('modal.favAdded');
+      toast(t('toast.fav', { name: appName(a) }));
     };
   }
 
   function closeModal(selector) {
     $(selector).hidden = true;
     document.body.style.overflow = '';
+    if (selector === '#modal') currentAppId = null;
   }
 
   function openSubmit() {
@@ -223,6 +248,9 @@
 
   function bindEvents() {
     document.addEventListener('click', (e) => {
+      const langBtn = e.target.closest('.lang-btn');
+      if (langBtn) { window.I18N.setLang(langBtn.dataset.lang); return; }
+
       const sectionBtn = e.target.closest('[data-section]');
       if (sectionBtn) { setSection(sectionBtn.dataset.section); return; }
 
@@ -235,6 +263,11 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { closeModal('#modal'); closeModal('#submit-modal'); }
+    });
+
+    window.addEventListener('egystore:langchange', () => {
+      renderAll();
+      if (currentAppId && !$('#modal').hidden) openApp(currentAppId);
     });
 
     ['#site-search', '#hero-search'].forEach((sel) => {
@@ -271,18 +304,11 @@
       const name = e.target.elements.appname.value.trim();
       closeModal('#submit-modal');
       e.target.reset();
-      toast('تم استلام «' + name + '» — سنتواصل معك لمراجعة التطبيق');
+      toast(t('toast.submit', { name: name }));
     });
-
-    $('#version').textContent = 'الإصدار ' + (window.APP_VERSION || '1.0.0');
   }
 
   /* ---------- init ---------- */
-  renderNav();
-  renderCategories();
-  renderStats();
-  renderEgySpotlight();
-  renderChips();
-  renderApps();
+  renderAll();
   bindEvents();
 })();

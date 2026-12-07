@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="EgyStore — متجر مصر للتطبيقات والألعاب: أندرويد و iOS وويندوز وهواوي ولينكس، وقسم خاص بالتطبيقات المصرية والعربية.">
+<meta name="description" content="إيجي ستور — متجر مصر للتطبيقات والألعاب: أندرويد و iOS وويندوز وهواوي ولينكس، وقسم خاص بالتطبيقات المصرية والعربية.">
 <meta name="theme-color" content="#0B1F3A">
-<title>EgyStore — متجر مصر للتطبيقات والألعاب</title>
-<link rel="icon" type="image/svg+xml" href="assets/logo/egy-store-icon.svg?v=1.0.2">
-<link rel="stylesheet" href="css/style.css?v=1.0.2">
+<title>إيجي ستور — متجر مصر للتطبيقات والألعاب</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/egy-store-icon.svg?v=1.0.3">
+<link rel="stylesheet" href="css/style.css?v=1.0.3">
 </head>
 <body>
 
@@ -16,22 +16,26 @@
   <div class="wrap header-inner">
     <!-- الصف الأول: الشعار + البحث + زر الإضافة -->
     <div class="header-top">
-      <a class="brand" href="#home" aria-label="EgyStore الرئيسية">
-        <img src="assets/logo/egy-store-icon.svg?v=1.0.2" alt="شعار EgyStore">
-        <span class="brand-text"><b>Egy<span>Store</span></b><small>متجر مصر</small></span>
+      <a class="brand" href="#home" data-i18n-aria="brand.aria">
+        <img src="assets/logo/egy-store-icon.svg?v=1.0.3" data-i18n-aria="brand.logoAlt" alt="شعار إيجي ستور">
+        <span class="brand-text"><b><span data-i18n="brand.name1">إيجي</span> <span class="gold" data-i18n="brand.name2">ستور</span></b><small data-i18n="brand.tagline">متجر مصر</small></span>
       </a>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language / اللغة">
+          <button type="button" class="lang-btn" data-lang="ar" aria-pressed="true" data-i18n-aria="lang.ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" data-i18n-aria="lang.en">English</button>
+        </div>
         <label class="search-box">
           <span aria-hidden="true">🔍</span>
-          <input type="search" id="site-search" placeholder="ابحث عن تطبيق أو لعبة..." aria-label="البحث في المتجر">
+          <input type="search" id="site-search" data-i18n-placeholder="hdr.searchPlaceholder" data-i18n-aria="hdr.searchAria" placeholder="ابحث عن تطبيق أو لعبة..." aria-label="البحث في المتجر">
         </label>
-        <button class="btn-gold" id="open-submit">أضف تطبيقك <span aria-hidden="true">＋</span></button>
+        <button class="btn-gold" id="open-submit"><span data-i18n="hdr.addApp">أضف تطبيقك</span> <span aria-hidden="true">＋</span></button>
       </div>
     </div>
 
     <!-- الصف الثاني: شريط تنقّل ثابت تحت البحث -->
-    <nav class="main-nav" id="main-nav" aria-label="الأقسام"></nav>
+    <nav class="main-nav" id="main-nav" data-i18n-aria="nav.aria" aria-label="أقسام المتجر"></nav>
   </div>
 </header>
 
@@ -41,19 +45,19 @@
     <div class="hero-pattern" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <div class="eyebrow">🇪🇬 متجر مصر للتطبيقات والألعاب</div>
-        <h1>كل ما تحتاجه<BR><span>من مصر وللعالم</span></h1>
-        <p>تطبيقات وألعاب موثّقة لأندرويد و iOS وويندوز وهواوي ولينكس، وقسم خاص يحتفي بإبداع المطورين المصريين والعرب.</p>
+        <div class="eyebrow" data-i18n="hero.eyebrow">🇪🇬 متجر مصر للتطبيقات والألعاب</div>
+        <h1><span data-i18n="hero.title1">كل ما تحتاجه</span><br><span class="accent" data-i18n="hero.title2">من مصر وللعالم</span></h1>
+        <p data-i18n="hero.desc">تطبيقات وألعاب موثّقة لأندرويد و iOS وويندوز وهواوي ولينكس، وقسم خاص يحتفي بإبداع المطورين المصريين والعرب.</p>
 
         <div class="hero-search">
           <span aria-hidden="true">🔍</span>
-          <input type="search" id="hero-search" placeholder="جرّب: خريطة القاهرة، واتساب، فرعون راش..." aria-label="ابحث عن تطبيق">
-          <button id="hero-search-btn">ابحث</button>
+          <input type="search" id="hero-search" data-i18n-placeholder="hero.searchPlaceholder" data-i18n-aria="hero.searchAria" placeholder="جرّب: خريطة القاهرة، واتساب، فرعون راش..." aria-label="ابحث عن تطبيق">
+          <button id="hero-search-btn" data-i18n="hero.searchBtn">ابحث</button>
         </div>
 
         <div class="hero-buttons">
-          <a class="btn-gold" href="#catalog">استكشف التطبيقات ↓</a>
-          <a class="btn-ghost" href="#egy-section">🇪🇬 اكتشف Egy Store</a>
+          <a class="btn-gold" href="#catalog" data-i18n="hero.browse">استكشف التطبيقات ↓</a>
+          <a class="btn-ghost" href="#egy-section" data-i18n="hero.discover">🇪🇬 اكتشف إيجي ستور</a>
         </div>
 
         <div class="hero-stats" id="hero-stats"></div>
@@ -62,12 +66,12 @@
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-1"></div>
         <div class="orbit orbit-2"></div>
-        <div class="float-card fc-1">📱<small>أندرويد</small></div>
-        <div class="float-card fc-2">🍎<small>iOS</small></div>
-        <div class="float-card fc-3">🪟<small>ويندوز</small></div>
-        <div class="float-card fc-4">🌸<small>هواوي</small></div>
-        <div class="float-card fc-5">🐧<small>لينكس</small></div>
-        <img class="hero-logo" src="assets/logo/egy-store-logo.svg?v=1.0.2" alt="شعار EgyStore">
+        <div class="float-card fc-1">📱<small data-i18n="hero.platform.android">أندرويد</small></div>
+        <div class="float-card fc-2">🍎<small data-i18n="hero.platform.ios">iOS</small></div>
+        <div class="float-card fc-3">🪟<small data-i18n="hero.platform.windows">ويندوز</small></div>
+        <div class="float-card fc-4">🌸<small data-i18n="hero.platform.huawei">هواوي</small></div>
+        <div class="float-card fc-5">🐧<small data-i18n="hero.platform.linux">لينكس</small></div>
+        <img class="hero-logo" src="assets/logo/egy-store-logo-ar.svg?v=1.0.3" alt="شعار إيجي ستور">
       </div>
     </div>
   </section>
@@ -77,8 +81,8 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2>تصفّح حسب المنصة</h2>
-          <p>مساحة واحدة لكل أجهزتك.</p>
+          <h2 data-i18n="cat.title">تصفّح حسب المنصة</h2>
+          <p data-i18n="cat.sub">مساحة واحدة لكل أجهزتك.</p>
         </div>
       </div>
       <div class="category-grid" id="category-grid"></div>
@@ -90,12 +94,12 @@
     <div class="wrap">
       <div class="egy-banner">
         <div class="egy-copy">
-          <span class="egy-pill">🇪🇬 Egy Store — قسم الخاص</span>
-          <h2>إبداع مصري...<br>يصل إلى كل العالم</h2>
-          <p>نمنح التطبيقات والألعاب المصرية والعربية مساحة مميزة، ونراجعها ونعتمدها لنصل بالمنتج المحلي إلى مستوى المتاجر العالمية.</p>
+          <span class="egy-pill" data-i18n="egy.pill">🇪🇬 إيجي ستور — القسم الخاص</span>
+          <h2><span data-i18n="egy.title1">إبداع مصري...</span><br><span data-i18n="egy.title2">يصل إلى كل العالم</span></h2>
+          <p data-i18n="egy.desc">نمنح التطبيقات والألعاب المصرية والعربية مساحة مميزة، ونراجعها ونعتمدها لنصل بالمنتج المحلي إلى مستوى المتاجر العالمية.</p>
           <div class="egy-actions">
-            <button class="btn-gold" data-section="egy">شاهد كل التطبيقات المصرية ←</button>
-            <button class="btn-ghost" id="open-submit-2">قدّم تطبيقك للاعتماد</button>
+            <button class="btn-gold" data-section="egy" data-i18n="egy.viewAll">شاهد كل التطبيقات المصرية ←</button>
+            <button class="btn-ghost" id="open-submit-2" data-i18n="egy.submit">قدّم تطبيقك للاعتماد</button>
           </div>
         </div>
         <div class="egy-deco" aria-hidden="true">🇪🇬</div>
@@ -109,28 +113,28 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 id="catalog-title">كل التطبيقات والألعاب</h2>
-          <p id="catalog-sub">مجموعة مختارة وموثّقة من كل المنصات.</p>
+          <h2 id="catalog-title" data-i18n="catalog.title">كل التطبيقات والألعاب</h2>
+          <p id="catalog-sub" data-i18n="catalog.sub">مجموعة مختارة وموثّقة من كل المنصات.</p>
         </div>
         <div class="result-count" id="result-count"></div>
       </div>
 
       <div class="toolbar">
-        <div class="chips" id="filter-chips" aria-label="فلترة سريعة"></div>
+        <div class="chips" id="filter-chips" data-i18n-aria="filter.aria" aria-label="فلترة سريعة"></div>
         <div class="toolbar-right">
           <label class="switch">
             <input type="checkbox" id="egy-toggle">
             <span class="switch-track" aria-hidden="true"></span>
-            <span>تطبيقات مصرية فقط</span>
+            <span data-i18n="toolbar.egyOnly">تطبيقات مصرية فقط</span>
           </label>
           <label class="sort-wrap">
-            <span>ترتيب:</span>
-            <select id="sort-select" aria-label="ترتيب النتائج">
-              <option value="popular">الأكثر تحميلًا</option>
-              <option value="rating">الأعلى تقييمًا</option>
-              <option value="reviews">الأكثر مراجعة</option>
-              <option value="newest">الأحدث تحديثًا</option>
-              <option value="name">الاسم</option>
+            <span data-i18n="toolbar.sort">ترتيب:</span>
+            <select id="sort-select" data-i18n-aria="toolbar.sortAria" aria-label="ترتيب النتائج">
+              <option value="popular" data-i18n="sort.popular">الأكثر تحميلًا</option>
+              <option value="rating" data-i18n="sort.rating">الأعلى تقييمًا</option>
+              <option value="reviews" data-i18n="sort.reviews">الأكثر مراجعة</option>
+              <option value="newest" data-i18n="sort.newest">الأحدث تحديثًا</option>
+              <option value="name" data-i18n="sort.name">الاسم</option>
             </select>
           </label>
         </div>
@@ -139,9 +143,9 @@
       <div class="app-grid" id="app-grid"></div>
       <div class="empty-state" id="empty-state" hidden>
         <div style="font-size:44px">🔎</div>
-        <h3>لا توجد نتائج مطابقة</h3>
-        <p>جرّب كلمة أخرى أو ألغِ الفلاتر.</p>
-        <button class="btn-ghost" id="reset-filters">إعادة ضبط البحث</button>
+        <h3 data-i18n="empty.title">لا توجد نتائج مطابقة</h3>
+        <p data-i18n="empty.desc">جرّب كلمة أخرى أو ألغِ الفلاتر.</p>
+        <button class="btn-ghost" id="reset-filters" data-i18n="empty.reset">إعادة ضبط البحث</button>
       </div>
     </div>
   </section>
@@ -150,11 +154,11 @@
   <section class="section dev-cta">
     <div class="wrap cta-card">
       <div>
-        <span class="eyebrow">للمطورين المصريين والعرب</span>
-        <h2>تطبيقك يستحق مكانًا هنا</h2>
-        <p>انضم إلى Egy Store: قدّم تطبيقك للمراجعة والاعتماد، واستفد من دعم النشر والتسويق أمام جمهور يبحث عن منتج محلي موثوق.</p>
+        <span class="eyebrow" data-i18n="cta.eyebrow">للمطورين المصريين والعرب</span>
+        <h2 data-i18n="cta.title">تطبيقك يستحق مكانًا هنا</h2>
+        <p data-i18n="cta.desc">انضم إلى إيجي ستور: قدّم تطبيقك للمراجعة والاعتماد، واستفد من دعم النشر والتسويق أمام جمهور يبحث عن منتج محلي موثوق.</p>
       </div>
-      <button class="btn-gold" id="open-submit-3">قدّم تطبيقك الآن ＋</button>
+      <button class="btn-gold" id="open-submit-3" data-i18n="cta.button">قدّم تطبيقك الآن ＋</button>
     </div>
   </section>
 </main>
@@ -163,28 +167,28 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand" href="#home">
-        <img src="assets/logo/egy-store-icon.svg?v=1.0.2" alt="شعار EgyStore">
-        <span class="brand-text"><b>Egy<span>Store</span></b><small>متجر مصر للتطبيقات والألعاب</small></span>
+      <a class="brand" href="#home" data-i18n-aria="brand.aria">
+        <img src="assets/logo/egy-store-icon.svg?v=1.0.3" data-i18n-aria="brand.logoAlt" alt="شعار إيجي ستور">
+        <span class="brand-text"><b><span data-i18n="brand.name1">إيجي</span> <span class="gold" data-i18n="brand.name2">ستور</span></b><small data-i18n="brand.tagline">متجر مصر</small></span>
       </a>
-      <p class="footer-desc">منصة عربية تجمع التطبيقات والألعاب الموثّقة لكل المنصات، مع قسم خاص يدعم الإبداع المحلي.</p>
+      <p class="footer-desc" data-i18n="footer.desc">منصة عربية تجمع التطبيقات والألعاب الموثّقة لكل المنصات، مع قسم خاص يدعم الإبداع المحلي.</p>
     </div>
     <div>
-      <h4>الأقسام</h4>
+      <h4 data-i18n="footer.sections">الأقسام</h4>
       <div class="footer-links" id="footer-links"></div>
     </div>
     <div>
-      <h4>روابط</h4>
+      <h4 data-i18n="footer.links">روابط</h4>
       <div class="footer-links">
-        <a href="assets/logo/logo-showcase.html">الهوية البصرية</a>
-        <a href="#egy-section">Egy Store</a>
-        <button class="link-btn" id="open-submit-4">أضف تطبيقك</button>
+        <a href="assets/logo/logo-showcase.html" data-i18n="footer.brandKit">الهوية البصرية</a>
+        <a href="#egy-section" data-i18n="footer.egyStore">إيجي ستور</a>
+        <button class="link-btn" id="open-submit-4" data-i18n="footer.addApp">أضف تطبيقك</button>
       </div>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span>© 2026 EgyStore — صُنع في مصر 🇪🇬</span>
-    <span id="version">الإصدار 1.0.0</span>
+    <span data-i18n="footer.made">© 2026 إيجي ستور — صُنع في مصر 🇪🇬</span>
+    <span id="version"></span>
   </div>
 </footer>
 
@@ -192,7 +196,7 @@
 <div class="modal" id="modal" hidden>
   <div class="modal-backdrop" data-close></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <button class="modal-close" data-close aria-label="إغلاق">×</button>
+    <button class="modal-close" data-close data-i18n-aria="modal.close" aria-label="إغلاق">×</button>
     <div class="modal-top">
       <div class="app-icon big" id="modal-icon"></div>
       <div class="modal-heading">
@@ -202,8 +206,8 @@
       </div>
     </div>
     <div class="modal-actions">
-      <button class="btn-gold" id="install-btn">تثبيت / فتح التطبيق</button>
-      <button class="btn-ghost" id="fav-btn">☆ أضف للمفضلة</button>
+      <button class="btn-gold" id="install-btn" data-i18n="modal.install">تثبيت / فتح التطبيق</button>
+      <button class="btn-ghost" id="fav-btn" data-i18n="modal.fav">☆ أضف للمفضلة</button>
     </div>
     <p class="modal-desc" id="modal-desc"></p>
     <div class="meta-grid" id="modal-meta"></div>
@@ -215,29 +219,30 @@
 <div class="modal" id="submit-modal" hidden>
   <div class="modal-backdrop" data-close-submit></div>
   <div class="modal-card submit-card" role="dialog" aria-modal="true" aria-labelledby="submit-title">
-    <button class="modal-close" data-close-submit aria-label="إغلاق">×</button>
-    <span class="egy-pill">🇪🇬 Egy Store</span>
-    <h3 id="submit-title">قدّم تطبيقك للاعتماد</h3>
-    <p class="modal-desc">املأ البيانات الأساسية وسنراجع التطبيق وندعمه في قسم التطبيقات المصرية.</p>
+    <button class="modal-close" data-close-submit data-i18n-aria="modal.close" aria-label="إغلاق">×</button>
+    <span class="egy-pill" data-i18n="submit.pill">🇪🇬 إيجي ستور</span>
+    <h3 id="submit-title" data-i18n="submit.title">قدّم تطبيقك للاعتماد</h3>
+    <p class="modal-desc" data-i18n="submit.desc">املأ البيانات الأساسية وسنراجع التطبيق وندعمه في قسم التطبيقات المصرية.</p>
     <form id="submit-form">
-      <label>اسم التطبيق<input name="appname" required placeholder="مثال: مصر ناو"></label>
-      <label>المنصة
+      <label><span data-i18n="submit.name">اسم التطبيق</span><input name="appname" required data-i18n-placeholder="submit.namePlaceholder" placeholder="مثال: مصر ناو"></label>
+      <label><span data-i18n="submit.platform">المنصة</span>
         <select name="platform" required>
-          <option value="android">أندرويد</option><option value="ios">iOS</option>
-          <option value="windows">ويندوز</option><option value="huawei">هواوي</option>
-          <option value="linux">لينكس</option>
+          <option value="android" data-i18n="nav.android">أندرويد</option><option value="ios" data-i18n="nav.ios">iOS</option>
+          <option value="windows" data-i18n="nav.windows">ويندوز</option><option value="huawei" data-i18n="nav.huawei">هواوي</option>
+          <option value="linux" data-i18n="nav.linux">لينكس</option>
         </select>
       </label>
-      <label>اسم المطور<input name="developer" required placeholder="اسمك أو اسم فريقك"></label>
-      <label>وصف مختصر<textarea name="description" rows="3" required placeholder="ماذا يفعل تطبيقك؟"></textarea></label>
-      <button class="btn-gold" type="submit">إرسال الطلب</button>
+      <label><span data-i18n="submit.developer">اسم المطور</span><input name="developer" required data-i18n-placeholder="submit.devPlaceholder" placeholder="اسمك أو اسم فريقك"></label>
+      <label><span data-i18n="submit.description">وصف مختصر</span><textarea name="description" rows="3" required data-i18n-placeholder="submit.descPlaceholder" placeholder="ماذا يفعل تطبيقك؟"></textarea></label>
+      <button class="btn-gold" type="submit" data-i18n="submit.send">إرسال الطلب</button>
     </form>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=1.0.2"></script>
-<script src="js/app.js?v=1.0.2"></script>
+<script src="js/data.js?v=1.0.3"></script>
+<script src="js/i18n.js?v=1.0.3"></script>
+<script src="js/app.js?v=1.0.3"></script>
 </body>
 </html>

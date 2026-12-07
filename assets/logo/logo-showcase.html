@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EgyStore — الهوية البصرية</title>
+<style>
+  :root{--navy:#0B1F3A;--navy2:#102C4E;--gold:#F2C14E;--teal:#5FE0CE;--ink:#E9F2FA;--mut:#8FB3C7}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Cairo","Tajawal","Segoe UI",system-ui,sans-serif;background:var(--navy);color:var(--ink);line-height:1.8}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:auto;padding:0 22px}
+  header{padding:22px 0;border-bottom:1px solid rgba(143,179,199,.18)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+  .brand img{width:38px;height:38px}
+  .back{font-size:14px;color:var(--mut);text-decoration:none;border:1px solid rgba(143,179,199,.3);padding:8px 16px;border-radius:30px}
+  .back:hover{color:var(--gold);border-color:var(--gold)}
+  .hero{text-align:center;padding:74px 0 56px;background:radial-gradient(circle at 50% 0,rgba(95,224,206,.13),transparent 60%)}
+  .hero img{width:min(100%,560px);filter:drop-shadow(0 22px 40px rgba(0,0,0,.35))}
+  .hero h1{font-size:clamp(26px,4vw,44px);margin:34px 0 8px}
+  .hero h1 span{color:var(--gold)}
+  .hero p{color:var(--mut);max-width:660px;margin:0 auto}
+  section{padding:46px 0;border-top:1px solid rgba(143,179,199,.14)}
+  h2{font-size:26px;margin:0 0 6px}
+  h2::before{content:"";display:inline-block;width:6px;height:22px;background:var(--gold);border-radius:4px;margin-left:10px;vertical-align:-3px}
+  .lead{color:var(--mut);margin:0 0 28px}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:rgba(255,255,255,.04);border:1px solid rgba(143,179,199,.16);border-radius:18px;padding:26px;text-align:center}
+  .card.light{background:#F4F7FA;border-color:#D9E2EC;color:var(--navy)}
+  .card.dark{background:#061626}
+  .card img{max-width:100%;height:auto}
+  .card.light .cap,.card.dark .cap{color:var(--mut)}
+  .cap{font-size:13px;color:var(--mut);margin-top:16px}
+  .concept{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .idea{background:linear-gradient(145deg,rgba(242,193,78,.09),rgba(95,224,206,.05));border:1px solid rgba(242,193,78,.22);border-radius:16px;padding:22px}
+  .idea .n{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:1px}
+  .idea h3{margin:6px 0;font-size:18px}
+  .idea p{margin:0;color:var(--mut);font-size:14px;line-height:1.9}
+  .sizes{display:flex;align-items:flex-end;justify-content:center;gap:30px;flex-wrap:wrap;padding:26px 0}
+  .sz{text-align:center}
+  .sz img{display:block;margin:0 auto 10px}
+  .sz span{font-size:12px;color:var(--mut)}
+  .colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .sw{border-radius:14px;overflow:hidden;border:1px solid rgba(143,179,199,.18)}
+  .sw .chip{height:86px}
+  .sw .meta{padding:12px 14px;background:rgba(255,255,255,.03)}
+  .sw b{display:block;font-size:14px}
+  .sw code{font-size:12px;color:var(--mut)}
+  .type{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .tbox{background:rgba(255,255,255,.04);border:1px solid rgba(143,179,199,.16);border-radius:16px;padding:22px}
+  .tbox .big{font-size:38px;font-weight:800;color:var(--gold);line-height:1.3}
+  .tbox .arb{font-size:30px;font-weight:700;line-height:1.6}
+  .tbox small{color:var(--mut)}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .rule{border-radius:16px;padding:20px 22px;border:1px solid}
+  .rule.ok{background:rgba(95,224,206,.06);border-color:rgba(95,224,206,.3)}
+  .rule.no{background:rgba(232,68,46,.06);border-color:rgba(232,68,46,.3)}
+  .rule b{display:block;margin-bottom:8px}
+  .rule.ok b{color:var(--teal)} .rule.no b{color:#FF8A75}
+  .rule p{margin:0;color:var(--mut);font-size:14px}
+  .dl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+  .btn{display:inline-block;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px}
+  .btn.a{background:var(--gold);color:var(--navy)}
+  .btn.b{border:1px solid rgba(143,179,199,.35);color:var(--ink)}
+  footer{text-align:center;padding:36px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid rgba(143,179,199,.14)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="egy-store-icon.svg" alt="أيقونة EgyStore"> EgyStore <span style="color:var(--gold)">Brand Kit</span></div>
+    <a class="back" href="../../index.html">← العودة إلى المتجر</a>
+  </div>
+</header>
+
+<div class="hero wrap">
+  <img src="egy-store-logo.svg" alt="شعار EgyStore الرسمي">
+  <h1>هوية <span>متجر مصر</span></h1>
+  <p>شعار يجمع بين بلاط التطبيق، وحرف E، وهرم Egypt، ونجمة الاكتشاف — ليقرأه المستخدم كـ«متجر مصري للتطبيقات» من النظرة الأولى.</p>
+  <div class="dl">
+    <a class="btn a" href="egy-store-logo.svg" download>تحميل الشعار الكامل SVG</a>
+    <a class="btn b" href="egy-store-icon.svg" download>تحميل الأيقونة SVG</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>الفكرة وراء التصميم</h2>
+    <p class="lead">أربعة رموز في علامة واحدة — كل عنصر له معنى ووظيفة.</p>
+    <div class="concept">
+      <div class="idea"><div class="n">01 / THE TILE</div><h3>بلاط التطبيق</h3><p>الإطار الدائري المربع هو اللغة البصرية العالمية لمتاجر التطبيقات — يخبر المستخدم فورًا أن هذا مكان للبرامج والألعاب.</p></div>
+      <div class="idea"><div class="n">02 / THE E</div><h3>حرف E / الهرم</h3><p>ثلاثة أشرطة تتسع للأسفل تشكّل حرف E وتُظهر في الوقت نفسه ضلع هرم مصري: «Egy» + نموّ وارتقاء بالتطبيقات المحلية.</p></div>
+      <div class="idea"><div class="n">03 / THE SPARK</div><h3>نجمة الاكتشاف</h3><p>نجمة فيروزية صغيرة تضيف حركة وDiscovery — إشارة إلى التحديث والجديد والإبداع الذي يميّز المتجر.</p></div>
+      <div class="idea"><div class="n">04 / THE COLORS</div><h3>كحلي · ذهبي · فيروزي</h3><p>الكحلي للثقة والاحتراف، الذهبي لتراث مصر ودفئها، والفيروزي للتقنية والحداثة. توازن بين الأصالة والمستقبل.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>الشعار على خلفيات مختلفة</h2>
+    <p class="lead">صيغة SVG شفافة الخلفية تعمل على الوضعين الداكن والفاتح دون فقدان التفاصيل.</p>
+    <div class="grid g2">
+      <div class="card dark"><img src="egy-store-logo.svg" alt="الشعار على خلفية داكنة"><div class="cap">خلفية داكنة — الاستخدام الأساسي</div></div>
+      <div class="card light"><img src="egy-store-logo.svg" alt="الشعار على خلفية فاتحة"><div class="cap">خلفية فاتحة — للمنشورات والمطبوعات</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>الأيقونة بأحجام مختلفة</h2>
+    <p class="lead">خطوط واضحة وتفاصيل محدودة = قراءة صحيحة حتى في أصغر حجم (favicon).</p>
+    <div class="sizes">
+      <div class="sz"><img src="egy-store-icon.svg" width="16" height="16" alt=""><span>16 px · Favicon</span></div>
+      <div class="sz"><img src="egy-store-icon.svg" width="32" height="32" alt=""><span>32 px</span></div>
+      <div class="sz"><img src="egy-store-icon.svg" width="64" height="64" alt=""><span>64 px</span></div>
+      <div class="sz"><img src="egy-store-icon.svg" width="128" height="128" alt=""><span>128 px · App Icon</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>لوحة الألوان</h2>
+    <p class="lead">ستة ألوان تغطي الواجهة والتسويق برمز موحّد.</p>
+    <div class="colors">
+      <div class="sw"><div class="chip" style="background:#0B1F3A"></div><div class="meta"><b>كحلي عميق</b><code>#0B1F3A</code></div></div>
+      <div class="sw"><div class="chip" style="background:#102C4E"></div><div class="meta"><b>كحلي البحر</b><code>#102C4E</code></div></div>
+      <div class="sw"><div class="chip" style="background:#F2C14E"></div><div class="meta"><b>ذهب مصر</b><code>#F2C14E</code></div></div>
+      <div class="sw"><div class="chip" style="background:#5FE0CE"></div><div class="meta"><b>فيروزي تقني</b><code>#5FE0CE</code></div></div>
+      <div class="sw"><div class="chip" style="background:#F6FBFF"></div><div class="meta"><b>أبيض ضبابي</b><code>#F6FBFF</code></div></div>
+      <div class="sw"><div class="chip" style="background:#8FB3C7"></div><div class="meta"><b>رمادي مائل للأزرق</b><code>#8FB3C7</code></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>الخطوط</h2>
+    <div class="type">
+      <div class="tbox"><div class="arb">إيجي ستور</div><small>Cairo / Tajawal — للعناوين العربية</small></div>
+      <div class="tbox"><div class="big">EgyStore</div><small>Segoe UI / system-ui — للعلامة اللاتينية</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>قواعد الاستخدام</h2>
+    <div class="rules">
+      <div class="rule ok"><b>✓ افعل</b><p>اترك مساحة فارغة حول الشعار بعرض نصف الأيقونة على الأقل، واستخدم النسخة المتجهية على كل المقاسات.</p></div>
+      <div class="rule no"><b>✗ لا تفعل</b><p>لا تمدّد الأبعاد، لا تغيّر ألوان التدرّج، لا تضف ظلالًا ثقيلة، ولا تضع الشعار على خلفية مزدحمة.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 EgyStore — متجر مصر للتطبيقات والألعاب · صُمّم ليُرى صغيرًا ويُقرأ كبيرًا</footer>
+</body>
+</html>

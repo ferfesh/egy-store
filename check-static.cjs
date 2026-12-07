@@ -69,6 +69,10 @@ check('شعار عربي بالاسم «إيجي ستور»', logoAr.includes('�
 check('أيقونة SVG صالحة', icon.includes('<svg') && icon.includes('</svg>') && icon.includes('viewBox'));
 check('صفحة الهوية تستدعي الشعار والأيقونة', showcase.includes('egy-store-logo.svg') && showcase.includes('egy-store-icon.svg'));
 check('الهيدر يعرض الأيقونة والشعار', html.includes('egy-store-icon.svg') && html.includes('egy-store-logo-ar.svg'));
+const iconDir = path.join(ROOT, 'assets/icons');
+const iconFiles = fs.existsSync(iconDir) ? fs.readdirSync(iconDir).filter((f) => f.endsWith('.png')) : [];
+check('أيقونات تطبيقات حقيقية محفوظة محليًا (' + iconFiles.length + ')', iconFiles.length >= 30);
+check('app.js يعرض الأيقونات مع بديل إيموجي', appjs.includes('assets/icons/') && appjs.includes('onerror="this.remove()"'));
 
 /* 5) الربط بين HTML و JS */
 console.log('\n[5] ربط الواجهة');

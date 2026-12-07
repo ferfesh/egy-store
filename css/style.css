@@ -180,7 +180,9 @@ section{scroll-margin-top:92px}
   font-size:25px;font-weight:800;color:#fff;position:relative;
   background:linear-gradient(140deg,var(--app-color,#F2C14E),rgba(11,31,58,.85));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 8px 18px rgba(0,0,0,.25);
+  position:relative;overflow:hidden;
 }
+.app-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .app-icon.big{width:86px;height:86px;font-size:40px;border-radius:22px}
 .app-title{min-width:0;flex:1}
 .app-name{font-size:16px;font-weight:800;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

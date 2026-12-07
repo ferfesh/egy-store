@@ -10,6 +10,8 @@
   const t  = (key, vars) => window.I18N.t(key, vars);
   const isAr = () => window.I18N.getLang() === 'ar';
 
+  const ICON_IDS = new Set(['7zip','appgallery','apple-music','audacity','capcut','chrome','discord','duolingo','facebook','firefox','gmail','goodnotes','google-maps','huawei-health','huawei-music','huawei-video','instagram','krita','libreoffice','lightroom','netflix','office365','petals','photoshop','procreate','shazam','skype','spotify','telegram','terminal','tiktok','vlc','vscode','whatsapp','x','youtube']);
+  const iconImg = (a) => ICON_IDS.has(a.id) ? '<img src="assets/icons/' + esc(a.id) + '.png" alt="" loading="lazy" onerror="this.remove()">' : '';
   const state = { section: 'home', query: '', sort: 'popular', egyOnly: false };
   let currentAppId = null;
 
@@ -97,7 +99,7 @@
   function appCard(a) {
     return `<article class="app-card" data-id="${esc(a.id)}" style="--app-color:${esc(a.color)}">
       <div class="app-top">
-        <div class="app-icon">${esc(a.icon)}</div>
+        <div class="app-icon">${esc(a.icon)}${iconImg(a)}</div>
         <div class="app-title">
           <h3 class="app-name">${esc(appName(a))} <span class="app-name-en">${esc(isAr() ? a.name : a.ar)}</span></h3>
           <p class="app-dev">${esc(appDev(a))} · ${esc(a.version)}</p>
@@ -205,7 +207,7 @@
     currentAppId = id;
 
     const icon = $('#modal-icon');
-    icon.textContent = a.icon;
+    icon.innerHTML = esc(a.icon) + iconImg(a);
     icon.style.setProperty('--app-color', a.color);
     $('#modal-title').textContent = appName(a);
     $('#modal-sub').textContent = (isAr() ? a.name : a.ar) + ' — ' + appDev(a);

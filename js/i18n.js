@@ -78,7 +78,24 @@
       'submit.descPlaceholder': 'ماذا يفعل تطبيقك؟', 'submit.send': 'إرسال الطلب',
       'toast.submit': 'تم استلام «{name}» — سنتواصل معك لمراجعة التطبيق',
       'toast.install': 'سيتم فتح «{name}» بعد ربط المتجر بمصدر التطبيق',
-      'toast.fav': 'أُضيف «{name}» إلى المفضلة'
+      'toast.fav': 'أُضيف «{name}» إلى المفضلة',
+
+      'price.eyebrow': 'أسعار واضحة بلا مفاجآت', 'price.title': 'اشترك بـ 5$ فقط',
+      'price.desc': 'اشتراك واحد يفتح لك المتجر بالكامل على كل أجهزتك — دون رسوم مخفية.',
+      'price.standard': 'الاشتراك العادي', 'price.standardNote': 'لكل من يريد تجربة المتجر الكاملة',
+      'price.perMonth': '/ شهر', 'price.periodOnce': 'لأول 1000 مشترك',
+      'price.feature1': 'كل المنصات الخمس', 'price.feature2': 'تطبيقات وألعاب موثّقة',
+      'price.feature3': 'تحديثات ومحتوى جديد مستمر', 'price.feature4': 'دعم التطبيقات المصرية',
+      'price.choose5': 'اشترك بـ 5$', 'price.exclusive': 'عرض حصري — أول 1000 مشترك',
+      'price.launch': 'اشتراك الإطلاق', 'price.launchNote': 'مقاعد محدودة لأول 1000 مشترك فقط',
+      'price.only': 'فقط', 'price.choose1': 'احصل على العرض بـ 1$',
+      'price.slots': 'أول 1000 مشترك', 'price.footnote': 'العرض متاح لأول 1000 مشترك فقط — ثم يعود الاشتراك إلى 5$.',
+      'price.link': 'الأسعار',
+
+      'sub.title': 'تأكيد الاشتراك', 'sub.desc': 'أدخل بريدك الإلكتروني لنرسل لك رابط تفعيل الاشتراك.',
+      'sub.email': 'البريد الإلكتروني', 'sub.emailPlaceholder': 'name@example.com',
+      'sub.plan': 'الخطة المختارة', 'sub.plan5': 'الاشتراك العادي — 5$/شهر', 'sub.plan1': 'عرض الإطلاق — 1$',
+      'sub.send': 'تأكيد الاشتراك', 'sub.toast': 'تم تسجيل بريدك — سنتواصل معك لتفعيل الاشتراك'
     },
 
     en: {
@@ -149,7 +166,24 @@
       'submit.descPlaceholder': 'What does your app do?', 'submit.send': 'Send request',
       'toast.submit': 'Received «{name}» — we will contact you to review the app',
       'toast.install': '«{name}» will open once the store is linked to its source',
-      'toast.fav': '«{name}» added to favorites'
+      'toast.fav': '«{name}» added to favorites',
+
+      'price.eyebrow': 'Simple pricing, no surprises', 'price.title': 'Subscribe for just $5',
+      'price.desc': 'One subscription unlocks the entire store across all your devices — with no hidden fees.',
+      'price.standard': 'Standard plan', 'price.standardNote': 'For anyone who wants the full store experience',
+      'price.perMonth': '/ month', 'price.periodOnce': 'for the first 1,000 subscribers',
+      'price.feature1': 'All five platforms', 'price.feature2': 'Verified apps and games',
+      'price.feature3': 'Continuous updates and new content', 'price.feature4': 'Support for Egyptian apps',
+      'price.choose5': 'Subscribe for $5', 'price.exclusive': 'Exclusive — first 1,000 subscribers',
+      'price.launch': 'Launch offer', 'price.launchNote': 'Limited spots for the first 1,000 subscribers only',
+      'price.only': 'only', 'price.choose1': 'Get the $1 offer',
+      'price.slots': 'First 1,000 subscribers', 'price.footnote': 'The offer is available to the first 1,000 subscribers only — then the subscription returns to $5.',
+      'price.link': 'Pricing',
+
+      'sub.title': 'Confirm subscription', 'sub.desc': 'Enter your email and we will send your activation link.',
+      'sub.email': 'Email address', 'sub.emailPlaceholder': 'name@example.com',
+      'sub.plan': 'Selected plan', 'sub.plan5': 'Standard — $5/month', 'sub.plan1': 'Launch offer — $1',
+      'sub.send': 'Confirm subscription', 'sub.toast': 'Your email is registered — we will contact you to activate it'
     }
   };
 

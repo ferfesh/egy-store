@@ -90,15 +90,23 @@ const missingKeys = Array.from(new Set(usedI18nKeys)).filter((k) => !i18njs.incl
 check('كل مفاتيح data-i18n معرّفة (' + usedI18nKeys.length + ' استخدام)', missingKeys.length === 0, missingKeys.join(', '));
 check('app.js يستخدم I18N.t', appjs.includes('I18N.t(') && appjs.includes("egystore:langchange"));
 
-/* 7) قواعد الوثائق */
-console.log('\n[7] قواعد التوثيق');
+/* 7) الاشتراك والأسعار */
+console.log('\n[7] الاشتراك والأسعار');
+check('قسم الأسعار موجود', html.includes('id="pricing"'));
+check('السعران 5$ و1$ ظاهران', html.includes('class="num">5<') && html.includes('class="num">1<'));
+check('عرض أول 1000 مشترك', html.includes('1000'));
+check('نافذة الاشتراك مرتبطة بـ app.js', html.includes('subscribe-modal') && appjs.includes('openSubscribe'));
+check('مفاتيح الأسعار مترجمة', i18njs.includes("'price.title':") && i18njs.includes("'sub.title':"));
+
+/* 8) قواعد الوثائق */
+console.log('\n[8] قواعد التوثيق');
 const docs = ['_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'].map(read).join('\n');
 check('لا عنوان 127.0.0.1:9xxx في الوثائق', !/127\.0\.0\.1:9\d{3}/.test(docs));
 check('R-001 مسجّل في الأرشيف', read('_docs/REQUESTS-ARCHIVE.md').includes('R-001'));
 check('الخريطة تحتوي سجل تعديلات', read('_docs/SITE-MAP.md').includes('سجل التعديلات'));
 
-/* 8) نظافة النصوص */
-console.log('\n[8] نظافة النصوص');
+/* 9) نظافة النصوص */
+console.log('\n[9] نظافة النصوص');
 const textFiles = ['index.html','js/app.js','js/i18n.js','js/data.js','css/style.css','assets/logo/logo-showcase.html','assets/logo/egy-store-logo.svg','assets/logo/egy-store-logo-ar.svg','assets/logo/egy-store-icon.svg','_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'];
 const dirty = textFiles.filter((f) => /[\u4e00-\u9fff]/.test(read(f)));
 check('لا أحرف غريبة دخيلة في الملفات', dirty.length === 0, dirty.join(', '));

@@ -40,7 +40,7 @@
   </text>
   <rect x="138" y="86" width="252" height="3" rx="1.5" fill="url(#ruleL)"/>
 
-  <text x="392" y="112" text-anchor="start"
+  <text x="138" y="112" text-anchor="start"
         font-family="'Cairo','Tajawal','Segoe UI',system-ui,sans-serif"
         font-size="18" font-weight="600" fill="#8FB3C7">
     Egypt's App &amp; Games Store

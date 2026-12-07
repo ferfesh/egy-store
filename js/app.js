@@ -246,6 +246,12 @@
     document.body.style.overflow = 'hidden';
   }
 
+  function openSubscribe(plan) {
+    $('#subscribe-form').elements.plan.value = plan;
+    $('#subscribe-modal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
   function bindEvents() {
     document.addEventListener('click', (e) => {
       const langBtn = e.target.closest('.lang-btn');
@@ -259,10 +265,13 @@
 
       if (e.target.closest('[data-close]')) { closeModal('#modal'); return; }
       if (e.target.closest('[data-close-submit]')) { closeModal('#submit-modal'); return; }
+      if (e.target.closest('[data-close-subscribe]')) { closeModal('#subscribe-modal'); return; }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeModal('#modal'); closeModal('#submit-modal'); }
+      if (e.key === 'Escape') {
+        closeModal('#modal'); closeModal('#submit-modal'); closeModal('#subscribe-modal');
+      }
     });
 
     window.addEventListener('egystore:langchange', () => {
@@ -305,6 +314,17 @@
       closeModal('#submit-modal');
       e.target.reset();
       toast(t('toast.submit', { name: name }));
+    });
+
+    document.querySelectorAll('.price-btn').forEach((btn) =>
+      btn.addEventListener('click', () => openSubscribe(btn.dataset.plan))
+    );
+    $('#subscribe-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const plan = e.target.elements.plan.value;
+      closeModal('#subscribe-modal');
+      e.target.reset();
+      toast(t('sub.toast') + (plan === '1' ? ' ($1)' : ' ($5)'));
     });
   }
 

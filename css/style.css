@@ -223,6 +223,30 @@ section{scroll-margin-top:92px}
 .cta-card h2{font-size:32px;margin:12px 0 8px}
 .cta-card p{color:var(--mut);margin:0;max-width:660px}
 
+/* ---------- pricing ---------- */
+.pricing{background:linear-gradient(180deg,transparent,rgba(242,193,78,.05),transparent)}
+.pricing-head{display:block;text-align:center}
+.pricing-head h2{font-size:clamp(28px,3.6vw,42px);margin:14px 0 8px}
+.pricing-head p{color:var(--mut);max-width:620px;margin:0 auto}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:880px;margin:34px auto 0}
+.price-card{
+  background:linear-gradient(160deg,var(--panel),var(--navy-2));border:1px solid var(--line);
+  border-radius:24px;padding:32px 28px;display:flex;flex-direction:column;gap:10px;position:relative;
+}
+.price-card.featured{border-color:rgba(242,193,78,.65);background:linear-gradient(160deg,rgba(242,193,78,.12),var(--panel) 55%,var(--navy-2));box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.price-badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,#FFD97A,var(--gold-2));color:var(--navy);font-size:12px;font-weight:800;padding:6px 16px;border-radius:20px;box-shadow:0 8px 20px rgba(242,193,78,.25)}
+.price-card h3{margin:0;font-size:22px}
+.price-note{color:var(--mut);font-size:13px;margin:0}
+.price-amount{display:flex;align-items:baseline;gap:4px;margin:14px 0 4px;flex-wrap:wrap}
+.price-amount .cur{font-size:26px;font-weight:800;color:var(--gold)}
+.price-amount .num{font-size:66px;font-weight:800;line-height:1;color:var(--gold);letter-spacing:-2px}
+.price-amount small{font-size:13px;color:var(--mut);margin-inline-start:8px}
+.price-features{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:11px;font-size:14px;color:#C7D9E8}
+.price-features li::before{content:"✓";color:var(--teal);font-weight:800;margin-inline-end:9px}
+.price-btn{width:100%;margin-top:auto}
+.price-slots{text-align:center;color:var(--teal);font-size:13px;font-weight:700;margin-top:14px}
+.price-footnote{text-align:center;color:var(--mut);font-size:13px;margin:24px auto 0}
+
 /* ---------- footer ---------- */
 .site-footer{border-top:1px solid var(--line);background:rgba(6,22,38,.6);padding:54px 0 26px}
 .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px}

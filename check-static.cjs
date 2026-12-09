@@ -84,6 +84,8 @@ const usedIds = Array.from(appjs.matchAll(/\$\('#([^']+)'\)/g)).map((m) => m[1])
 const missing = usedIds.filter((id) => !htmlIds.has(id));
 check('كل عناصر $() موجودة في HTML (' + usedIds.length + ' مرجع)', missing.length === 0, missing.join(', '));
 check('CSS يحتوي نظام الألوان', read('css/style.css').includes('--gold') && read('css/style.css').includes('--teal'));
+check('لا شريط فلترة مكرر تحت النافبار', !html.includes('filter-chips') && !appjs.includes('renderChips'));
+check('الهيدر يختفي عند النزول ويعود عند الصعود', appjs.includes('header-hidden') && appjs.includes('bindHeaderScroll') && read('css/style.css').includes('.site-header.header-hidden'));
 check('لا مراجع مفقودة للملفات', ['css/style.css','js/data.js','js/i18n.js','js/app.js'].every((f) => html.includes(f.split('/').pop())));
 
 /* 6) الترجمة ثنائية اللغة */

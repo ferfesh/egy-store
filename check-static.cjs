@@ -20,7 +20,7 @@ console.log('\n🔍 EgyStore — بطارية الفحص الثابتة\n');
 /* 1) الملفات المطلوبة */
 console.log('[1] الملفات المطلوبة');
 const required = [
-  'index.html', 'admin.html', 'css/style.css', 'js/data.js', 'js/pricing.js', 'js/i18n.js', 'js/app.js', 'version.json',
+  'index.html', 'admin.html', 'server.cjs', 'PORT.md', 'css/style.css', 'js/data.js', 'js/pricing.js', 'js/i18n.js', 'js/app.js', 'version.json',
   'assets/logo/egy-store-logo.svg', 'assets/logo/egy-store-logo-ar.svg', 'assets/logo/egy-store-icon.svg',
   'assets/logo/logo-showcase.html',
   '_docs/SITE-MAP.md', '_docs/REQUESTS-ARCHIVE.md', 'AGENTS.md'
@@ -126,6 +126,8 @@ check('app.js يبني خيارات الفلاتر', appjs.includes('renderEgyOp
 console.log('\n[9] قواعد التوثيق');
 const docs = ['_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'].map(read).join('\n');
 check('لا عنوان 127.0.0.1:9xxx في الوثائق', !/127\.0\.0\.1:9\d{3}/.test(docs));
+check('الدومين المحلي موثّق في PORT.md', read('PORT.md').includes('http://egy-store.test'));
+check('خادم node متوافق مع المُشغّل الموحّد', read('server.cjs').includes('createServer') && read('server.cjs').includes('process.argv[2]'));
 check('R-001 مسجّل في الأرشيف', read('_docs/REQUESTS-ARCHIVE.md').includes('R-001'));
 check('الخريطة تحتوي سجل تعديلات', read('_docs/SITE-MAP.md').includes('سجل التعديلات'));
 

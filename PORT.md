@@ -13,14 +13,14 @@
 | **Folder** | `Egystore` |
 | **Type** | Static HTML |
 | **Status** | READY |
-| **Runner** | py |
+| **Runner** | node (server.cjs) |
 | **Windows service** | (not installed - unified supervisor) |
 
 ## Manual run
 
 ```
 cd "D:\000_My Programs\Egystore"
-C:\Program Files\nodejs\node.exe -m http.server 9142 --bind 127.0.0.1
+C:\Program Files\nodejs\node.exe server.cjs 9142
 ```
 
 Open: http://egy-store.test
@@ -34,9 +34,9 @@ Open: http://egy-store.test
 Supervisor: **http://127.0.0.1:7790/status** - or dashboard **http://127.0.0.1:7777/**.
 
 ```
-curl "http://127.0.0.1:7790/start?name=proj-egy-store"
-curl "http://127.0.0.1:7790/stop?name=proj-egy-store"
-curl "http://127.0.0.1:7790/restart?name=proj-egy-store"
+curl -X POST "http://127.0.0.1:7790/start?id=proj-egy-store"
+curl -X POST "http://127.0.0.1:7790/stop?id=proj-egy-store"
+curl -X POST "http://127.0.0.1:7790/restart?id=proj-egy-store"
 ```
 
 Generated: 2026-12-09 17:32 by tools\register-project.ps1

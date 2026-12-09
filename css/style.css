@@ -231,6 +231,22 @@ section{scroll-margin-top:92px}
 .cta-card h2{font-size:32px;margin:12px 0 8px}
 .cta-card p{color:var(--mut);margin:0;max-width:660px}
 
+/* ---------- admin dashboard ---------- */
+.admin-wrap{max-width:960px}
+.admin-wrap h1{font-size:38px;margin:14px 0 6px}
+.lead{color:var(--mut);max-width:640px;margin:0 0 28px}
+.admin-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+.admin-card{background:linear-gradient(160deg,var(--panel),var(--navy-2));border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:18px}
+.admin-card label:not(.switch){display:grid;gap:7px;font-size:13px;color:var(--mut);font-weight:700}
+.admin-card input[type=number]{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;outline:0}
+.admin-card input[type=number]:focus{border-color:var(--gold)}
+.admin-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.preview h2{margin:0 0 8px;font-size:22px}
+.preview-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+.preview-row b{color:var(--gold);font-size:17px}
+.admin-note{color:var(--mut);font-size:12px;line-height:1.8;margin:8px 0 0}
+@media(max-width:760px){.admin-grid{grid-template-columns:1fr}}
+
 /* ---------- pricing ---------- */
 .pricing{background:linear-gradient(180deg,transparent,rgba(242,193,78,.05),transparent)}
 .pricing-head{display:block;text-align:center}

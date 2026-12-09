@@ -80,28 +80,36 @@
       'toast.install': 'سيتم فتح «{name}» بعد ربط المتجر بمصدر التطبيق',
       'toast.fav': 'أُضيف «{name}» إلى المفضلة',
 
-      'price.eyebrow': 'أسعار واضحة بلا مفاجآت', 'price.title': 'اشترك بـ 5$ فقط',
+      'price.eyebrow': 'أسعار واضحة بلا مفاجآت', 'price.title': 'اشترك بـ {standard}$ فقط',
       'price.desc': 'اشتراك واحد يفتح لك المتجر بالكامل على كل أجهزتك — دون رسوم مخفية.',
       'price.standard': 'الاشتراك العادي', 'price.standardNote': 'لكل من يريد تجربة المتجر الكاملة',
-      'price.perMonth': '/ شهر', 'price.periodOnce': 'لأول 1000 مشترك',
+      'price.perMonth': '/ شهر', 'price.periodOnce': 'لأول {slots} مشترك',
       'price.feature1': 'كل المنصات الخمس', 'price.feature2': 'تطبيقات وألعاب موثّقة',
       'price.feature3': 'تحديثات ومحتوى جديد مستمر', 'price.feature4': 'دعم التطبيقات المصرية',
-      'price.choose5': 'اشترك بـ 5$', 'price.exclusive': 'عرض حصري — أول 1000 مشترك',
-      'price.launch': 'اشتراك الإطلاق', 'price.launchNote': 'مقاعد محدودة لأول 1000 مشترك فقط',
-      'price.only': 'فقط', 'price.choose1': 'احصل على العرض بـ 1$',
-      'price.slots': 'أول 1000 مشترك', 'price.footnote': 'العرض متاح لأول 1000 مشترك فقط — ثم يعود الاشتراك إلى 5$.',
-      'price.link': 'الأسعار',
+      'price.choose5': 'اشترك بـ {standard}$', 'price.exclusive': 'عرض حصري — أول {slots} مشترك',
+      'price.launch': 'اشتراك الإطلاق', 'price.launchNote': 'مقاعد محدودة لأول {slots} مشترك فقط',
+      'price.only': 'فقط', 'price.choose1': 'احصل على العرض بـ {launch}$',
+      'price.slots': 'أول {slots} مشترك', 'price.footnote': 'العرض متاح لأول {slots} مشترك فقط — ثم يعود الاشتراك إلى {standard}$.',
+      'price.link': 'الأسعار', 'price.num5': '{standard}', 'price.num1': '{launch}',
 
       'sub.title': 'تأكيد الاشتراك', 'sub.desc': 'أدخل بريدك الإلكتروني لنرسل لك رابط تفعيل الاشتراك.',
       'sub.email': 'البريد الإلكتروني', 'sub.emailPlaceholder': 'name@example.com',
-      'sub.plan': 'الخطة المختارة', 'sub.plan5': 'الاشتراك العادي — 5$/شهر', 'sub.plan1': 'عرض الإطلاق — 1$',
+      'sub.plan': 'الخطة المختارة', 'sub.plan5': 'الاشتراك العادي — {standard}$/شهر', 'sub.plan1': 'عرض الإطلاق — {launch}$',
       'sub.send': 'تأكيد الاشتراك', 'sub.toast': 'تم تسجيل بريدك — سنتواصل معك لتفعيل الاشتراك',
 
       'type.food': 'طعام وتوصيل', 'type.payments': 'مدفوعات', 'type.banking': 'بنوك',
       'type.government': 'خدمات حكومية', 'type.news': 'أخبار', 'type.transport': 'نقل',
       'type.shopping': 'تسوق',
       'egy.filterType': 'النوع:', 'egy.filterOs': 'نظام التشغيل:',
-      'egy.allTypes': 'كل الأنواع', 'egy.allOs': 'كل الأنظمة', 'egy.count': '{count} تطبيق مصري'
+      'egy.allTypes': 'كل الأنواع', 'egy.allOs': 'كل الأنظمة', 'egy.count': '{count} تطبيق مصري',
+
+      'admin.title': 'لوحة تحكم الاشتراك', 'admin.desc': 'عدّل الأسعار وعرض الإطلاق — تُحفظ التغييرات في هذا المتصفح وتظهر فورًا في المتجر.',
+      'admin.standard': 'سعر الاشتراك العادي ($)', 'admin.launch': 'سعر عرض الإطلاق ($)',
+      'admin.slots': 'عدد مقاعد العرض الحصري', 'admin.active': 'تفعيل عرض الإطلاق',
+      'admin.save': 'حفظ التغييرات', 'admin.saved': 'تم الحفظ — حدّث صفحة المتجر لرؤية التغيير',
+      'admin.reset': 'استعادة الإعدادات الافتراضية', 'admin.back': '← العودة إلى المتجر',
+      'admin.preview': 'معاينة الأسعار', 'admin.apply': 'افتح المتجر بهذه الإعدادات →',
+      'admin.note': 'ملاحظة: الإعدادات محفوظة محليًا في هذا المتصفح فقط. لتطبيقها على كل المستخدمين يلزم ربط الموقع بخادم/قاعدة بيانات.',
     },
 
     en: {
@@ -174,28 +182,36 @@
       'toast.install': '«{name}» will open once the store is linked to its source',
       'toast.fav': '«{name}» added to favorites',
 
-      'price.eyebrow': 'Simple pricing, no surprises', 'price.title': 'Subscribe for just $5',
+      'price.eyebrow': 'Simple pricing, no surprises', 'price.title': 'Subscribe for just ${standard}',
       'price.desc': 'One subscription unlocks the entire store across all your devices — with no hidden fees.',
       'price.standard': 'Standard plan', 'price.standardNote': 'For anyone who wants the full store experience',
-      'price.perMonth': '/ month', 'price.periodOnce': 'for the first 1,000 subscribers',
+      'price.perMonth': '/ month', 'price.periodOnce': 'for the first {slots} subscribers',
       'price.feature1': 'All five platforms', 'price.feature2': 'Verified apps and games',
       'price.feature3': 'Continuous updates and new content', 'price.feature4': 'Support for Egyptian apps',
-      'price.choose5': 'Subscribe for $5', 'price.exclusive': 'Exclusive — first 1,000 subscribers',
-      'price.launch': 'Launch offer', 'price.launchNote': 'Limited spots for the first 1,000 subscribers only',
-      'price.only': 'only', 'price.choose1': 'Get the $1 offer',
-      'price.slots': 'First 1,000 subscribers', 'price.footnote': 'The offer is available to the first 1,000 subscribers only — then the subscription returns to $5.',
-      'price.link': 'Pricing',
+      'price.choose5': 'Subscribe for ${standard}', 'price.exclusive': 'Exclusive — first {slots} subscribers',
+      'price.launch': 'Launch offer', 'price.launchNote': 'Limited spots for the first {slots} subscribers only',
+      'price.only': 'only', 'price.choose1': 'Get the ${launch} offer',
+      'price.slots': 'First {slots} subscribers', 'price.footnote': 'The offer is available to the first {slots} subscribers only — then the subscription returns to ${standard}.',
+      'price.link': 'Pricing', 'price.num5': '{standard}', 'price.num1': '{launch}',
 
       'sub.title': 'Confirm subscription', 'sub.desc': 'Enter your email and we will send your activation link.',
       'sub.email': 'Email address', 'sub.emailPlaceholder': 'name@example.com',
-      'sub.plan': 'Selected plan', 'sub.plan5': 'Standard — $5/month', 'sub.plan1': 'Launch offer — $1',
+      'sub.plan': 'Selected plan', 'sub.plan5': 'Standard — ${standard}/month', 'sub.plan1': 'Launch offer — ${launch}',
       'sub.send': 'Confirm subscription', 'sub.toast': 'Your email is registered — we will contact you to activate it',
 
       'type.food': 'Food & delivery', 'type.payments': 'Payments', 'type.banking': 'Banking',
       'type.government': 'Government services', 'type.news': 'News', 'type.transport': 'Transport',
       'type.shopping': 'Shopping',
       'egy.filterType': 'Type:', 'egy.filterOs': 'Operating system:',
-      'egy.allTypes': 'All types', 'egy.allOs': 'All systems', 'egy.count': '{count} Egyptian apps'
+      'egy.allTypes': 'All types', 'egy.allOs': 'All systems', 'egy.count': '{count} Egyptian apps',
+
+      'admin.title': 'Subscription dashboard', 'admin.desc': 'Edit prices and the launch offer — changes are saved in this browser and appear in the store.',
+      'admin.standard': 'Standard subscription price ($)', 'admin.launch': 'Launch offer price ($)',
+      'admin.slots': 'Exclusive offer seats', 'admin.active': 'Enable launch offer',
+      'admin.save': 'Save changes', 'admin.saved': 'Saved — refresh the store page to see changes',
+      'admin.reset': 'Restore defaults', 'admin.back': '← Back to store',
+      'admin.preview': 'Price preview', 'admin.apply': 'Open store with these settings →',
+      'admin.note': 'Note: settings are stored locally in this browser only. Applying them to all users requires a backend/database.',
     }
   };
 
@@ -212,7 +228,8 @@
   function t(key, vars) {
     const dict = DICTS[getLang()] || DICTS.ar;
     let text = dict[key] !== undefined ? dict[key] : (DICTS.ar[key] !== undefined ? DICTS.ar[key] : key);
-    if (vars) Object.keys(vars).forEach((k) => { text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k])); });
+    const merged = Object.assign({}, (typeof window !== 'undefined' && window.PRICING) || {}, vars || {});
+    Object.keys(merged).forEach((k) => { text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), String(merged[k])); });
     return text;
   }
   function applyText(el, attr, key) {

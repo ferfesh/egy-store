@@ -20,7 +20,7 @@ console.log('\n🔍 EgyStore — بطارية الفحص الثابتة\n');
 /* 1) الملفات المطلوبة */
 console.log('[1] الملفات المطلوبة');
 const required = [
-  'index.html', 'css/style.css', 'js/data.js', 'js/i18n.js', 'js/app.js', 'version.json',
+  'index.html', 'admin.html', 'css/style.css', 'js/data.js', 'js/pricing.js', 'js/i18n.js', 'js/app.js', 'version.json',
   'assets/logo/egy-store-logo.svg', 'assets/logo/egy-store-logo-ar.svg', 'assets/logo/egy-store-icon.svg',
   'assets/logo/logo-showcase.html',
   '_docs/SITE-MAP.md', '_docs/REQUESTS-ARCHIVE.md', 'AGENTS.md'
@@ -34,10 +34,12 @@ const html = read('index.html');
 const appjs = read('js/app.js');
 const datajs = read('js/data.js');
 const i18njs = read('js/i18n.js');
+const pricingjs = read('js/pricing.js');
+const adminhtml = read('admin.html');
 const vRefs = Array.from(html.matchAll(/\?v=([0-9.]+)/g)).map((m) => m[1]);
 check('version.json يحتوي رقم إصدار', /^\d+\.\d+\.\d+$/.test(version), version);
 check('كل مراجع ?v= تطابق version.json (' + vRefs.length + ' مرجع)',
-  vRefs.length >= 8 && vRefs.every((v) => v === version), vRefs.join(', '));
+  vRefs.length >= 9 && vRefs.every((v) => v === version), vRefs.join(', '));
 check('APP_VERSION في data.js يطابق version.json', datajs.includes("const APP_VERSION = '" + version + "'"));
 
 /* 3) البيانات */
@@ -90,7 +92,7 @@ check('قاموسا العربية والإنجليزية موجودان', i18nj
 check('مفتاح الاسم العربي «إيجي ستور»', i18njs.includes("'brand.name1': 'إيجي'") && i18njs.includes("'brand.name2': 'ستور'"));
 check('تبديل lang/dir وlocalStorage', i18njs.includes('root.dir') && i18njs.includes('localStorage') && i18njs.includes('egystore:langchange'));
 check('زرّا تبديل اللغة في الهيدر', html.includes('data-lang="ar"') && html.includes('data-lang="en"'));
-const usedI18nKeys = Array.from(html.matchAll(/data-i18n(?:-aria|-placeholder)?="([^"]+)"/g)).map((m) => m[1]);
+const usedI18nKeys = (html + adminhtml).match(/data-i18n(?:-aria|-placeholder)?="([^"]+)"/g).map((s) => s.split('"')[1]);
 const missingKeys = Array.from(new Set(usedI18nKeys)).filter((k) => !i18njs.includes("'" + k + "':"));
 check('كل مفاتيح data-i18n معرّفة (' + usedI18nKeys.length + ' استخدام)', missingKeys.length === 0, missingKeys.join(', '));
 check('app.js يستخدم I18N.t', appjs.includes('I18N.t(') && appjs.includes("egystore:langchange"));
@@ -98,10 +100,14 @@ check('app.js يستخدم I18N.t', appjs.includes('I18N.t(') && appjs.includes(
 /* 7) الاشتراك والأسعار */
 console.log('\n[7] الاشتراك والأسعار');
 check('قسم الأسعار موجود', html.includes('id="pricing"'));
-check('السعران 5$ و1$ ظاهران', html.includes('class="num">5<') && html.includes('class="num">1<'));
+check('عنصرا السعرين مرتبطان بالإعدادات', html.includes('data-i18n="price.num5"') && html.includes('data-i18n="price.num1"'));
 check('عرض أول 1000 مشترك', html.includes('1000'));
 check('نافذة الاشتراك مرتبطة بـ app.js', html.includes('subscribe-modal') && appjs.includes('openSubscribe'));
 check('مفاتيح الأسعار مترجمة', i18njs.includes("'price.title':") && i18njs.includes("'sub.title':"));
+check('لوحة تحكم الأسعار موجودة', adminhtml.includes('id="pricing-form"') && ['p-standard','p-launch','p-slots','p-active'].every((id) => adminhtml.includes(id)));
+check(' pricing.js يحفظ ويقرأ الإعدادات', pricingjs.includes('localStorage') && pricingjs.includes('window.Pricing'));
+check('المتجر يقرأ الإعدادات قبل الترجمة', html.indexOf('pricing.js') < html.indexOf('i18n.js'));
+check('الأسعار قابلة للتحكم (عناصر نائبة)', i18njs.includes('{standard}') && i18njs.includes('{launch}') && i18njs.includes('{slots}'));
 
 /* 8) التطبيقات المصرية الحقيقية */
 console.log('\n[8] التطبيقات المصرية والفلاتر');
@@ -123,7 +129,7 @@ check('الخريطة تحتوي سجل تعديلات', read('_docs/SITE-MAP.md
 
 /* 10) نظافة النصوص */
 console.log('\n[10] نظافة النصوص');
-const textFiles = ['index.html','js/app.js','js/i18n.js','js/data.js','css/style.css','assets/logo/logo-showcase.html','assets/logo/egy-store-logo.svg','assets/logo/egy-store-logo-ar.svg','assets/logo/egy-store-icon.svg','_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'];
+const textFiles = ['index.html','admin.html','js/app.js','js/i18n.js','js/pricing.js','js/data.js','css/style.css','assets/logo/logo-showcase.html','assets/logo/egy-store-logo.svg','assets/logo/egy-store-logo-ar.svg','assets/logo/egy-store-icon.svg','_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'];
 const dirty = textFiles.filter((f) => /[\u4e00-\u9fff]/.test(read(f)));
 check('لا أحرف غريبة دخيلة في الملفات', dirty.length === 0, dirty.join(', '));
 

@@ -103,15 +103,26 @@ check('عرض أول 1000 مشترك', html.includes('1000'));
 check('نافذة الاشتراك مرتبطة بـ app.js', html.includes('subscribe-modal') && appjs.includes('openSubscribe'));
 check('مفاتيح الأسعار مترجمة', i18njs.includes("'price.title':") && i18njs.includes("'sub.title':"));
 
-/* 8) قواعد الوثائق */
-console.log('\n[8] قواعد التوثيق');
+/* 8) التطبيقات المصرية الحقيقية */
+console.log('\n[8] التطبيقات المصرية والفلاتر');
+const egyApps = APPS.filter((a) => a.egy);
+check('تطبيقات مصرية حقيقية (' + egyApps.length + ')', egyApps.length >= 18);
+check('كل تطبيق مصري له نوع وتصنيف', egyApps.every((a) => a.type && a.cat));
+check('أيقونات التطبيقات المصرية محفوظة (' + egyApps.filter((a) => fs.existsSync(path.join(iconDir, a.id + '.png'))).length + ')',
+  egyApps.every((a) => fs.existsSync(path.join(iconDir, a.id + '.png'))));
+check('فلاتر النوع ونظام التشغيل موجودة', html.includes('id="egy-type-filter"') && html.includes('id="egy-os-filter"'));
+check('أنواع التطبيقات مترجمة', egyApps.every((a) => i18njs.includes("'type." + a.type + "':")));
+check('app.js يبني خيارات الفلاتر', appjs.includes('renderEgyOptions') && appjs.includes('state.egyType'));
+
+/* 9) قواعد الوثائق */
+console.log('\n[9] قواعد التوثيق');
 const docs = ['_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'].map(read).join('\n');
 check('لا عنوان 127.0.0.1:9xxx في الوثائق', !/127\.0\.0\.1:9\d{3}/.test(docs));
 check('R-001 مسجّل في الأرشيف', read('_docs/REQUESTS-ARCHIVE.md').includes('R-001'));
 check('الخريطة تحتوي سجل تعديلات', read('_docs/SITE-MAP.md').includes('سجل التعديلات'));
 
-/* 9) نظافة النصوص */
-console.log('\n[9] نظافة النصوص');
+/* 10) نظافة النصوص */
+console.log('\n[10] نظافة النصوص');
 const textFiles = ['index.html','js/app.js','js/i18n.js','js/data.js','css/style.css','assets/logo/logo-showcase.html','assets/logo/egy-store-logo.svg','assets/logo/egy-store-logo-ar.svg','assets/logo/egy-store-icon.svg','_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'];
 const dirty = textFiles.filter((f) => /[\u4e00-\u9fff]/.test(read(f)));
 check('لا أحرف غريبة دخيلة في الملفات', dirty.length === 0, dirty.join(', '));

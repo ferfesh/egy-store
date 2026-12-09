@@ -95,7 +95,13 @@
       'sub.title': 'تأكيد الاشتراك', 'sub.desc': 'أدخل بريدك الإلكتروني لنرسل لك رابط تفعيل الاشتراك.',
       'sub.email': 'البريد الإلكتروني', 'sub.emailPlaceholder': 'name@example.com',
       'sub.plan': 'الخطة المختارة', 'sub.plan5': 'الاشتراك العادي — 5$/شهر', 'sub.plan1': 'عرض الإطلاق — 1$',
-      'sub.send': 'تأكيد الاشتراك', 'sub.toast': 'تم تسجيل بريدك — سنتواصل معك لتفعيل الاشتراك'
+      'sub.send': 'تأكيد الاشتراك', 'sub.toast': 'تم تسجيل بريدك — سنتواصل معك لتفعيل الاشتراك',
+
+      'type.food': 'طعام وتوصيل', 'type.payments': 'مدفوعات', 'type.banking': 'بنوك',
+      'type.government': 'خدمات حكومية', 'type.news': 'أخبار', 'type.transport': 'نقل',
+      'type.shopping': 'تسوق',
+      'egy.filterType': 'النوع:', 'egy.filterOs': 'نظام التشغيل:',
+      'egy.allTypes': 'كل الأنواع', 'egy.allOs': 'كل الأنظمة', 'egy.count': '{count} تطبيق مصري'
     },
 
     en: {
@@ -183,7 +189,13 @@
       'sub.title': 'Confirm subscription', 'sub.desc': 'Enter your email and we will send your activation link.',
       'sub.email': 'Email address', 'sub.emailPlaceholder': 'name@example.com',
       'sub.plan': 'Selected plan', 'sub.plan5': 'Standard — $5/month', 'sub.plan1': 'Launch offer — $1',
-      'sub.send': 'Confirm subscription', 'sub.toast': 'Your email is registered — we will contact you to activate it'
+      'sub.send': 'Confirm subscription', 'sub.toast': 'Your email is registered — we will contact you to activate it',
+
+      'type.food': 'Food & delivery', 'type.payments': 'Payments', 'type.banking': 'Banking',
+      'type.government': 'Government services', 'type.news': 'News', 'type.transport': 'Transport',
+      'type.shopping': 'Shopping',
+      'egy.filterType': 'Type:', 'egy.filterOs': 'Operating system:',
+      'egy.allTypes': 'All types', 'egy.allOs': 'All systems', 'egy.count': '{count} Egyptian apps'
     }
   };
 

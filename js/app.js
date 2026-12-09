@@ -12,7 +12,7 @@
 
   const ICON_IDS = new Set(['7zip','appgallery','apple-music','audacity','capcut','chrome','discord','duolingo','facebook','firefox','gmail','goodnotes','google-maps','huawei-health','huawei-music','huawei-video','instagram','krita','libreoffice','lightroom','netflix','office365','petals','photoshop','procreate','shazam','skype','spotify','telegram','terminal','tiktok','vlc','vscode','whatsapp','x','youtube']);
   const iconImg = (a) => ICON_IDS.has(a.id) ? '<img src="assets/icons/' + esc(a.id) + '.png" alt="" loading="lazy" onerror="this.remove()">' : '';
-  const state = { section: 'home', query: '', sort: 'popular', egyOnly: false };
+  const state = { section: 'home', query: '', sort: 'popular', egyOnly: false, egyType: 'all', egyOs: 'all' };
   let currentAppId = null;
 
   /* ---------- helpers ---------- */
@@ -85,9 +85,24 @@
     ).join('');
   }
 
+  function renderEgyOptions() {
+    const types = Array.from(new Set(APPS.filter((a) => a.egy).map((a) => a.type)));
+    const systems = Array.from(new Set(APPS.filter((a) => a.egy).map((a) => a.cat)));
+    $('#egy-type-filter').innerHTML = '<option value="all">' + esc(t('egy.allTypes')) + '</option>' +
+      types.map((k) => '<option value="' + esc(k) + '">' + esc(t('type.' + k)) + '</option>').join('');
+    $('#egy-os-filter').innerHTML = '<option value="all">' + esc(t('egy.allOs')) + '</option>' +
+      systems.map((k) => '<option value="' + esc(k) + '">' + esc(t('nav.' + k)) + '</option>').join('');
+    $('#egy-type-filter').value = state.egyType;
+    $('#egy-os-filter').value = state.egyOs;
+  }
+
   function renderEgySpotlight() {
-    const picked = APPS.filter((a) => a.egy).sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 4);
-    $('#egy-grid').innerHTML = picked.map(appCard).join('');
+    let picked = APPS.filter((a) => a.egy);
+    if (state.egyType !== 'all') picked = picked.filter((a) => a.type === state.egyType);
+    if (state.egyOs !== 'all') picked = picked.filter((a) => a.cat === state.egyOs);
+    picked.sort((a, b) => Number(b.featured) - Number(a.featured));
+    $('#egy-grid').innerHTML = picked.map(appCard).join('') || '<p class="egy-empty">' + esc(t('empty.title')) + '</p>';
+    $('#egy-count').textContent = t('egy.count', { count: picked.length });
   }
 
   function renderChips() {
@@ -105,7 +120,7 @@
           <p class="app-dev">${esc(appDev(a))} · ${esc(a.version)}</p>
           <div class="app-badges">
             <span class="badge platform">${esc(t('nav.' + a.cat))}</span>
-            ${a.egy ? `<span class="badge egy-badge">${esc(t('badge.egy'))}</span>` : ''}
+            ${a.egy ? `<span class="badge egy-badge">${esc(t('badge.egy'))}</span><span class="badge type-badge">${esc(t('type.' + a.type))}</span>` : ''}
             ${a.verified ? `<span class="badge verified">${esc(t('badge.verified'))}</span>` : ''}
           </div>
         </div>
@@ -183,6 +198,7 @@
   }
 
   function renderAll() {
+    renderEgyOptions();
     renderNav();
     renderCategories();
     renderStats();
@@ -292,6 +308,9 @@
       });
     });
     $('#hero-search-btn').addEventListener('click', () => $('#catalog').scrollIntoView({ behavior: 'smooth' }));
+
+    $('#egy-type-filter').addEventListener('change', (e) => { state.egyType = e.target.value; renderEgySpotlight(); });
+    $('#egy-os-filter').addEventListener('change', (e) => { state.egyOs = e.target.value; renderEgySpotlight(); });
 
     $('#sort-select').addEventListener('change', (e) => { state.sort = e.target.value; renderApps(); });
     $('#egy-toggle').addEventListener('change', (e) => {

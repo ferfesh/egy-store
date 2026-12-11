@@ -12,7 +12,8 @@
 
   const ICON_IDS = new Set(['7zip','appgallery','apple-music','audacity','capcut','chrome','discord','duolingo','facebook','firefox','gmail','goodnotes','google-maps','huawei-health','huawei-music','huawei-video','instagram','krita','libreoffice','lightroom','netflix','office365','petals','photoshop','procreate','shazam','skype','spotify','telegram','terminal','tiktok','vlc','vscode','whatsapp','x','youtube']);
   const iconImg = (a) => ICON_IDS.has(a.id) ? '<img src="assets/icons/' + esc(a.id) + '.png" alt="" loading="lazy" onerror="this.remove()">' : '';
-  const state = { section: 'home', query: '', sort: 'popular', egyOnly: false, egyType: 'all', egyOs: 'all' };
+  const state = { section: 'home', query: '', sort: 'popular', egyOnly: false, egyType: 'all', egyOs: 'all',
+    os: (window.Devices && window.Devices.detectOs()) || 'all' };
   let currentAppId = null;
 
   /* ---------- helpers ---------- */
@@ -99,6 +100,48 @@
     $('#egy-count').textContent = t('egy.count', { count: picked.length });
   }
 
+  function osLabel(key) { return key === 'all' ? t('os.all') : t('nav.' + key); }
+
+  function renderOsStrip() {
+    const strip = $('#os-strip');
+    if (!strip || !window.Devices) return;
+    const os = state.os;
+    const devices = os === 'all' ? [] : Devices.forOs(os);
+    const options = [['all', t('os.all')]].concat(Devices.OSES.map((k) => [k, t('nav.' + k)]));
+
+    let html = '<div class="os-row"><span class="os-now">💻 ' + esc(t('os.youAre', { os: osLabel(Devices.detectOs()) })) + '</span>' +
+      '<label class="os-pick"><span>' + esc(t('os.show')) + '</span><select id="os-select">' +
+      options.map(([k, l]) => '<option value="' + k + '"' + (k === os ? ' selected' : '') + '>' + esc(l) + '</option>').join('') +
+      '</select></label></div>';
+
+    if (os !== 'all') {
+      html += '<div class="os-devices"><span>' + esc(t('os.devices')) + '</span>';
+      if (devices.length) {
+        html += devices.map((d) => '<b class="device-chip">' + esc(d.name) + (d.current ? ' · ' + esc(t('os.thisDevice')) : '') + '</b>').join('');
+      } else {
+        html += '<form class="os-signin" id="os-signin"><em>' + esc(t('os.noDevices', { os: osLabel(os) })) + ' ' + esc(t('os.signIn')) + '</em>' +
+          '<input name="label" required data-i18n-placeholder="os.email" placeholder="' + esc(t('os.email')) + '">' +
+          '<button class="btn-gold" type="submit">' + esc(t('os.signInBtn')) + '</button></form>';
+      }
+      html += '</div>';
+    }
+    strip.innerHTML = html;
+
+    $('#os-select').addEventListener('change', (e) => {
+      state.os = e.target.value;
+      renderOsStrip();
+      renderApps();
+    });
+    const signin = $('#os-signin');
+    if (signin) signin.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const res = Devices.addDevice(os, e.target.elements.label.value);
+      toast(t(res.ok ? 'os.added' : 'os.exists', { name: res.name, os: osLabel(os) }));
+      renderOsStrip();
+      renderApps();
+    });
+  }
+
   function renderChips() {
     $('#filter-chips').innerHTML = SECTIONS.map((s) =>
       `<button class="chip${s.key === state.section ? ' active' : ''}" data-section="${s.key}">${esc(t('nav.' + s.key))}</button>`
@@ -132,6 +175,7 @@
 
     if (state.section === 'egy') list = list.filter((a) => a.egy);
     else if (state.section !== 'home') list = list.filter((a) => a.cat === state.section);
+    else if (state.os !== 'all') list = list.filter((a) => a.cat === state.os);
     if (state.egyOnly) list = list.filter((a) => a.egy);
 
     const q = state.query.trim().toLowerCase();
@@ -193,6 +237,7 @@
 
   function renderAll() {
     renderEgyOptions();
+    renderOsStrip();
     renderNav();
     renderCategories();
     renderStats();
@@ -343,6 +388,7 @@
   }
 
   /* ---------- init ---------- */
+  if (window.Devices) Devices.registerCurrent();
   renderAll();
   bindEvents();
 })();

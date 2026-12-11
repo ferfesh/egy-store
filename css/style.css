@@ -220,6 +220,20 @@ section{scroll-margin-top:92px}
 .cta-card h2{font-size:32px;margin:12px 0 8px}
 .cta-card p{color:var(--mut);margin:0;max-width:660px}
 
+/* ---------- OS strip ---------- */
+.os-strip{display:grid;gap:10px;margin-bottom:16px;padding:14px 18px;background:linear-gradient(120deg,rgba(95,224,206,.08),rgba(242,193,78,.06));border:1px solid rgba(95,224,206,.25);border-radius:var(--radius)}
+.os-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.os-now{font-weight:800;color:var(--teal);font-size:14px}
+.os-pick{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:700}
+.os-pick select{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 10px;outline:0}
+.os-devices{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.device-chip{background:rgba(95,224,206,.12);border:1px solid rgba(95,224,206,.3);color:var(--teal);border-radius:20px;padding:3px 11px;font-size:12px}
+.os-signin{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+.os-signin em{font-style:normal;color:var(--mut)}
+.os-signin input{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;outline:0;font-size:13px}
+.os-signin input:focus{border-color:var(--gold)}
+.os-signin .btn-gold{padding:8px 16px;font-size:12px}
+
 /* ---------- admin dashboard ---------- */
 .admin-wrap{max-width:960px}
 .admin-wrap h1{font-size:38px;margin:14px 0 6px}

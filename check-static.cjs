@@ -20,7 +20,7 @@ console.log('\n🔍 EgyStore — بطارية الفحص الثابتة\n');
 /* 1) الملفات المطلوبة */
 console.log('[1] الملفات المطلوبة');
 const required = [
-  'index.html', 'admin.html', 'server.cjs', 'PORT.md', 'css/style.css', 'js/data.js', 'js/pricing.js', 'js/i18n.js', 'js/app.js', 'version.json',
+  'index.html', 'admin.html', 'server.cjs', 'PORT.md', 'css/style.css', 'js/data.js', 'js/pricing.js', 'js/devices.js', 'js/i18n.js', 'js/app.js', 'version.json',
   'assets/logo/egy-store-logo.svg', 'assets/logo/egy-store-logo-ar.svg', 'assets/logo/egy-store-icon.svg',
   'assets/logo/logo-showcase.html',
   '_docs/SITE-MAP.md', '_docs/REQUESTS-ARCHIVE.md', 'AGENTS.md'
@@ -81,7 +81,8 @@ console.log('\n[5] ربط الواجهة');
 check('اتجاه RTL ولغة عربية', html.includes('lang="ar"') && html.includes('dir="rtl"'));
 const htmlIds = new Set(Array.from(html.matchAll(/id="([^"]+)"/g)).map((m) => m[1]));
 const usedIds = Array.from(appjs.matchAll(/\$\('#([^']+)'\)/g)).map((m) => m[1]);
-const missing = usedIds.filter((id) => !htmlIds.has(id));
+const dynamicIds = ['os-select', 'os-signin']; // تُبنى من renderOsStrip
+const missing = usedIds.filter((id) => !htmlIds.has(id) && !dynamicIds.includes(id));
 check('كل عناصر $() موجودة في HTML (' + usedIds.length + ' مرجع)', missing.length === 0, missing.join(', '));
 check('CSS يحتوي نظام الألوان', read('css/style.css').includes('--gold') && read('css/style.css').includes('--teal'));
 check('شريط تنقّل واحد فقط (الفلترة في الكتالوج)', html.includes('id="filter-chips"') && !html.includes('id="main-nav"') && appjs.includes('renderChips'));
@@ -123,8 +124,17 @@ check('فلاتر النوع ونظام التشغيل موجودة', html.inclu
 check('أنواع التطبيقات مترجمة', egyApps.every((a) => i18njs.includes("'type." + a.type + "':")));
 check('app.js يبني خيارات الفلاتر', appjs.includes('renderEgyOptions') && appjs.includes('state.egyType'));
 
+/* 9) استشعار نظام التشغيل والأجهزة */
+console.log('\n[9] استشعار نظام التشغيل والأجهزة');
+const devicesjs = read('js/devices.js');
+check('devices.js يستشعر نظام التشغيل', devicesjs.includes('detectOs') && devicesjs.includes('navigator.userAgent') && devicesjs.includes('userAgentData'));
+check('سجل الأجهزة محفوظ محليًا', devicesjs.includes('localStorage') && devicesjs.includes('registerCurrent') && devicesjs.includes('addDevice'));
+check('شريط النظام في الصفحة', html.includes('id="os-strip"') && html.includes('js/devices.js'));
+check('app.js يفلتر بحسب النظام المختار', appjs.includes('state.os') && appjs.includes("a.cat === state.os"));
+check('مفاتيح الأجهزة مترجمة', i18njs.includes("'os.youAre':") && i18njs.includes("'os.signIn':"));
+
 /* 9) قواعد الوثائق */
-console.log('\n[9] قواعد التوثيق');
+console.log('\n[10] قواعد التوثيق');
 const docs = ['_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'].map(read).join('\n');
 check('لا عنوان 127.0.0.1:9xxx في الوثائق', !/127\.0\.0\.1:9\d{3}/.test(docs));
 check('الدومين المحلي موثّق في PORT.md', read('PORT.md').includes('http://egy-store.test'));
@@ -132,8 +142,8 @@ check('خادم node متوافق مع المُشغّل الموحّد', read('s
 check('R-001 مسجّل في الأرشيف', read('_docs/REQUESTS-ARCHIVE.md').includes('R-001'));
 check('الخريطة تحتوي سجل تعديلات', read('_docs/SITE-MAP.md').includes('سجل التعديلات'));
 
-/* 10) نظافة النصوص */
-console.log('\n[10] نظافة النصوص');
+/* 11) نظافة النصوص */
+console.log('\n[11] نظافة النصوص');
 const textFiles = ['index.html','admin.html','js/app.js','js/i18n.js','js/pricing.js','js/data.js','css/style.css','assets/logo/logo-showcase.html','assets/logo/egy-store-logo.svg','assets/logo/egy-store-logo-ar.svg','assets/logo/egy-store-icon.svg','_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'];
 const dirty = textFiles.filter((f) => /[\u4e00-\u9fff]/.test(read(f)));
 check('لا أحرف غريبة دخيلة في الملفات', dirty.length === 0, dirty.join(', '));

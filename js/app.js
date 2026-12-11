@@ -41,18 +41,6 @@
     const en = APP_TRANSLATIONS[a.id];
     return isAr() ? a.tags : (en && en.tags ? en.tags : a.tags);
   }
-  function hideHeader() { $('.site-header').classList.add('header-hidden'); }
-  function bindHeaderScroll() {
-    const header = $('.site-header');
-    let lastY = window.scrollY;
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      if (y > 90 && y > lastY) header.classList.add('header-hidden');
-      else if (y < lastY || y <= 90) header.classList.remove('header-hidden');
-      lastY = y;
-    }, { passive: true });
-  }
-
   function toast(message) {
     const el = $('#toast');
     el.textContent = message;
@@ -63,12 +51,6 @@
 
   /* ---------- rendering ---------- */
   function renderNav() {
-    $('#main-nav').innerHTML = SECTIONS.map((s) =>
-      `<button class="nav-btn${s.key === state.section ? ' active' : ''}" data-section="${s.key}">
-        <span class="ico">${s.icon}</span>${esc(t('nav.' + s.key))}
-      </button>`
-    ).join('');
-
     $('#footer-links').innerHTML = SECTIONS.filter((s) => s.key !== 'home').map((s) =>
       `<button class="link-btn" data-section="${s.key}">${esc(t('nav.' + s.key))}</button>`
     ).join('');
@@ -115,6 +97,12 @@
     picked.sort((a, b) => Number(b.featured) - Number(a.featured));
     $('#egy-grid').innerHTML = picked.map(appCard).join('') || '<p class="egy-empty">' + esc(t('empty.title')) + '</p>';
     $('#egy-count').textContent = t('egy.count', { count: picked.length });
+  }
+
+  function renderChips() {
+    $('#filter-chips').innerHTML = SECTIONS.map((s) =>
+      `<button class="chip${s.key === state.section ? ' active' : ''}" data-section="${s.key}">${esc(t('nav.' + s.key))}</button>`
+    ).join('');
   }
 
   function appCard(a) {
@@ -209,19 +197,17 @@
     renderCategories();
     renderStats();
     renderEgySpotlight();
+    renderChips();
     renderApps();
     updateVersion();
   }
 
   /* ---------- interactions ---------- */
-  function setSection(key, scroll) {
+  function setSection(key) {
     state.section = key;
     state.egyOnly = key === 'egy';
+    renderChips();
     renderApps();
-    if (scroll !== false) {
-      hideHeader();
-      $('#catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
   }
 
   function openApp(id) {
@@ -323,13 +309,14 @@
     $('#egy-toggle').addEventListener('change', (e) => {
       state.egyOnly = e.target.checked;
       if (!e.target.checked && state.section === 'egy') state.section = 'home';
+      renderChips();
       renderApps();
     });
     $('#reset-filters').addEventListener('click', () => {
       state.query = ''; state.egyOnly = false; state.section = 'home'; state.sort = 'popular';
       $('#site-search').value = ''; $('#hero-search').value = '';
       $('#sort-select').value = 'popular';
-      renderApps();
+      renderChips(); renderApps();
     });
 
     ['#open-submit', '#open-submit-2', '#open-submit-3', '#open-submit-4'].forEach((sel) =>
@@ -358,5 +345,4 @@
   /* ---------- init ---------- */
   renderAll();
   bindEvents();
-  bindHeaderScroll();
 })();

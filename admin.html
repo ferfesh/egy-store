@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="admin.title">لوحة تحكم الاشتراك</title>
-<link rel="icon" type="image/svg+xml" href="assets/logo/egy-store-icon.svg?v=1.0.11">
-<link rel="stylesheet" href="css/style.css?v=1.0.11">
+<link rel="icon" type="image/svg+xml" href="assets/logo/egy-store-icon.svg?v=1.0.12">
+<link rel="stylesheet" href="css/style.css?v=1.0.12">
 </head>
 <body class="admin-page">
 <header class="site-header">
   <div class="wrap header-inner">
     <div class="header-top">
       <a class="brand" href="index.html">
-        <img src="assets/logo/egy-store-icon.svg?v=1.0.11" alt="شعار إيجي ستور">
+        <img src="assets/logo/egy-store-icon.svg?v=1.0.12" alt="شعار إيجي ستور">
         <span class="brand-text"><b><span data-i18n="brand.name1">إيجي</span> <span class="gold" data-i18n="brand.name2">ستور</span></b><small data-i18n="brand.tagline">متجر مصر</small></span>
       </a>
       <div class="header-actions">
@@ -34,13 +34,15 @@
 
     <div class="admin-grid">
       <form class="admin-card" id="pricing-form">
-        <label><span data-i18n="admin.standard">سعر الاشتراك العادي ($)</span><input id="p-standard" name="standard" type="number" min="1" required></label>
+        <label><span data-i18n="admin.standard">سعر الاشتراك السنوي ($)</span><input id="p-yearly" name="yearly" type="number" min="1" required></label>
         <label><span data-i18n="admin.launch">سعر عرض الإطلاق ($)</span><input id="p-launch" name="launch" type="number" min="1" required></label>
         <label><span data-i18n="admin.slots">عدد مقاعد العرض الحصري</span><input id="p-slots" name="slots" type="number" min="1" required></label>
+        <label><span data-i18n="admin.grace">مهلة التجديد (أيام)</span><input id="p-grace" name="grace" type="number" min="0" required></label>
         <label class="switch"><input id="p-active" name="active" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span data-i18n="admin.active">تفعيل عرض الإطلاق</span></label>
         <div class="admin-buttons">
           <button class="btn-gold" type="submit" data-i18n="admin.save">حفظ التغييرات</button>
           <button class="btn-ghost" type="button" id="reset-pricing" data-i18n="admin.reset">استعادة الإعدادات الافتراضية</button>
+          <button class="btn-ghost" type="button" id="clear-subs" data-i18n="admin.clearSubs">تصفير عدّاد المشتركين</button>
         </div>
         <a class="btn-ghost" id="apply-link" hidden data-i18n="admin.apply">افتح المتجر بهذه الإعدادات →</a>
       </form>
@@ -50,6 +52,8 @@
         <div class="preview-row"><span data-i18n="price.standard">الاشتراك العادي</span><b id="prev-standard"></b></div>
         <div class="preview-row"><span data-i18n="price.launch">اشتراك الإطلاق</span><b id="prev-launch"></b></div>
         <div class="preview-row"><span data-i18n="admin.slots">عدد مقاعد العرض الحصري</span><b id="prev-slots"></b></div>
+        <div class="preview-row"><span data-i18n="admin.grace">مهلة التجديد (أيام)</span><b id="prev-grace"></b></div>
+        <div class="preview-row"><span id="prev-subs"></span></div>
         <p class="admin-note" data-i18n="admin.note"></p>
       </aside>
     </div>
@@ -58,37 +62,40 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/pricing.js?v=1.0.11"></script>
-<script src="js/i18n.js?v=1.0.11"></script>
+<script src="js/pricing.js?v=1.0.12"></script>
+<script src="js/i18n.js?v=1.0.12"></script>
 <script>
 (function(){
   const $ = (s) => document.querySelector(s);
   const form = $('#pricing-form');
   function setApplyLink(){
     const q = new URLSearchParams({
-      standard: $('#p-standard').value, launch: $('#p-launch').value,
-      slots: $('#p-slots').value, active: $('#p-active').checked ? '1' : '0'
+      yearly: $('#p-yearly').value, launch: $('#p-launch').value,
+      slots: $('#p-slots').value, grace: $('#p-grace').value, active: $('#p-active').checked ? '1' : '0'
     });
     $('#apply-link').href = 'index.html?' + q.toString();
     $('#apply-link').hidden = false;
   }
   function fill(){
     const p = window.Pricing.get();
-    $('#p-standard').value = p.standard;
+    $('#p-yearly').value = p.yearly;
     $('#p-launch').value = p.launch;
     $('#p-slots').value = p.slots;
+    $('#p-grace').value = p.grace;
     $('#p-active').checked = !!p.active;
-    $('#prev-standard').textContent = '$' + p.standard + ' / ' + I18N.t('price.perMonth');
+    $('#prev-standard').textContent = '$' + p.yearly + ' / ' + I18N.t('price.perYear');
     $('#prev-launch').textContent = '$' + p.launch + (p.active ? '' : ' — off');
     $('#prev-slots').textContent = p.slots;
+    $('#prev-grace').textContent = p.grace;
+    $('#prev-subs').textContent = I18N.t('admin.subs', { count: window.Pricing.stats().count });
   }
   fill();
   window.addEventListener('egystore:langchange', fill);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     window.Pricing.save({
-      standard: $('#p-standard').value, launch: $('#p-launch').value,
-      slots: $('#p-slots').value, active: $('#p-active').checked
+      yearly: $('#p-yearly').value, launch: $('#p-launch').value,
+      slots: $('#p-slots').value, grace: $('#p-grace').value, active: $('#p-active').checked
     });
     window.PRICING = window.Pricing.get();
     fill();
@@ -103,6 +110,11 @@
     window.PRICING = window.Pricing.get();
     fill();
     setApplyLink();
+  });
+  $('#clear-subs').addEventListener('click', () => {
+    if (!confirm('حذف كل المشتركين المسجّلين محليًا؟')) return;
+    window.Pricing.clearSubs();
+    fill();
   });
 })();
 </script>

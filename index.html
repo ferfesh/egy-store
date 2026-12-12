@@ -6,8 +6,8 @@
 <meta name="description" content="إيجي ستور — متجر مصر للتطبيقات والألعاب: أندرويد و iOS وويندوز وهواوي ولينكس، وقسم خاص بالتطبيقات المصرية والعربية.">
 <meta name="theme-color" content="#0B1F3A">
 <title>إيجي ستور — متجر مصر للتطبيقات والألعاب</title>
-<link rel="icon" type="image/svg+xml" href="assets/logo/egy-store-icon.svg?v=1.0.11">
-<link rel="stylesheet" href="css/style.css?v=1.0.11">
+<link rel="icon" type="image/svg+xml" href="assets/logo/egy-store-icon.svg?v=1.0.12">
+<link rel="stylesheet" href="css/style.css?v=1.0.12">
 </head>
 <body>
 
@@ -17,7 +17,7 @@
     <!-- الصف الأول: الشعار + البحث + زر الإضافة -->
     <div class="header-top">
       <a class="brand" href="#home" data-i18n-aria="brand.aria">
-        <img src="assets/logo/egy-store-icon.svg?v=1.0.11" data-i18n-aria="brand.logoAlt" alt="شعار إيجي ستور">
+        <img src="assets/logo/egy-store-icon.svg?v=1.0.12" data-i18n-aria="brand.logoAlt" alt="شعار إيجي ستور">
         <span class="brand-text"><b><span data-i18n="brand.name1">إيجي</span> <span class="gold" data-i18n="brand.name2">ستور</span></b><small data-i18n="brand.tagline">متجر مصر</small></span>
       </a>
 
@@ -69,8 +69,21 @@
         <div class="float-card fc-3">🪟<small data-i18n="hero.platform.windows">ويندوز</small></div>
         <div class="float-card fc-4">🌸<small data-i18n="hero.platform.huawei">هواوي</small></div>
         <div class="float-card fc-5">🐧<small data-i18n="hero.platform.linux">لينكس</small></div>
-        <img class="hero-logo" src="assets/logo/egy-store-logo-ar.svg?v=1.0.11" alt="شعار إيجي ستور">
+        <img class="hero-logo" src="assets/logo/egy-store-logo-ar.svg?v=1.0.12" alt="شعار إيجي ستور">
       </div>
+    </div>
+  </section>
+
+  <!-- ============ Subscribers counter band (للزوار) ============ -->
+  <section class="counter-band" id="subscribers" aria-label="عداد المشتركين">
+    <div class="wrap counter-band-inner">
+      <div class="cb-copy">
+        <b>🎟️ <span data-i18n="counter.title">عداد المشتركين</span></b>
+        <span id="band-remaining"></span>
+      </div>
+      <div class="cb-bar" aria-hidden="true"><span id="band-fill"></span></div>
+      <b class="cb-num" id="band-num"></b>
+      <a class="cb-link" href="#pricing" data-i18n="counter.view">شاهد العداد ←</a>
     </div>
   </section>
 
@@ -174,7 +187,7 @@
         <article class="price-card">
           <h3 data-i18n="price.standard">الاشتراك العادي</h3>
           <p class="price-note" data-i18n="price.standardNote">لكل من يريد تجربة المتجر الكاملة</p>
-          <div class="price-amount"><span class="cur">$</span><span class="num" data-i18n="price.num5">5</span><small data-i18n="price.perMonth">/ شهر</small></div>
+          <div class="price-amount"><span class="cur">$</span><span class="num" data-i18n="price.num5">5</span><small data-i18n="price.perYear">/ سنة</small></div>
           <ul class="price-features">
             <li data-i18n="price.feature1">كل المنصات الخمس</li>
             <li data-i18n="price.feature2">تطبيقات وألعاب موثّقة</li>
@@ -199,7 +212,18 @@
           <div class="price-slots">🇪🇬 <span data-i18n="price.slots">أول 1000 مشترك</span></div>
         </article>
       </div>
-      <p class="price-footnote" data-i18n="price.footnote">العرض متاح لأول 1000 مشترك فقط — ثم يعود الاشتراك إلى 5$.</p>
+
+      <div class="counter-card" id="subs-counter">
+        <div class="counter-top">
+          <h3 data-i18n="counter.title">عداد المشتركين</h3>
+          <b class="counter-num" id="counter-num"></b>
+        </div>
+        <div class="counter-bar" aria-hidden="true"><span id="counter-fill"></span></div>
+        <p class="counter-remaining" id="counter-remaining"></p>
+        <ul class="counter-tiers" id="counter-tiers"></ul>
+      </div>
+
+      <p class="price-footnote" data-i18n="price.footnote">الاشتراك سنوي ويجدد تلقائيًا…</p>
     </div>
   </section>
 
@@ -221,7 +245,7 @@
   <div class="wrap footer-grid">
     <div>
       <a class="brand" href="#home" data-i18n-aria="brand.aria">
-        <img src="assets/logo/egy-store-icon.svg?v=1.0.11" data-i18n-aria="brand.logoAlt" alt="شعار إيجي ستور">
+        <img src="assets/logo/egy-store-icon.svg?v=1.0.12" data-i18n-aria="brand.logoAlt" alt="شعار إيجي ستور">
         <span class="brand-text"><b><span data-i18n="brand.name1">إيجي</span> <span class="gold" data-i18n="brand.name2">ستور</span></b><small data-i18n="brand.tagline">متجر مصر</small></span>
       </a>
       <p class="footer-desc" data-i18n="footer.desc">منصة عربية تجمع التطبيقات والألعاب الموثّقة لكل المنصات، مع قسم خاص يدعم الإبداع المحلي.</p>
@@ -304,18 +328,26 @@
     <p class="modal-desc" data-i18n="sub.desc">أدخل بريدك الإلكتروني لنرسل لك رابط تفعيل الاشتراك.</p>
     <form id="subscribe-form">
       <label><span data-i18n="sub.email">البريد الإلكتروني</span><input name="email" type="email" required data-i18n-placeholder="sub.emailPlaceholder" placeholder="name@example.com"></label>
-      <label><span data-i18n="sub.plan">الخطة المختارة</span><select name="plan"><option value="5" data-i18n="sub.plan5">الاشتراك العادي — 5$/شهر</option><option value="1" data-i18n="sub.plan1">عرض الإطلاق — 1$</option></select></label>
+      <p class="rank-note" data-i18n="sub.rankNote">عرضك يُحدَّد تلقائيًا من ترتيبك.</p>
       <button class="btn-gold" type="submit" data-i18n="sub.send">تأكيد الاشتراك</button>
     </form>
+    <div class="congrats" id="congrats" hidden>
+      <h4 data-i18n="congrats.title">🎉 مبروك!</h4>
+      <p class="congrats-rank" id="congrats-rank"></p>
+      <p class="congrats-offer" id="congrats-offer"></p>
+      <p class="congrats-next" id="congrats-next"></p>
+      <p class="congrats-condition" id="congrats-condition"></p>
+      <button class="btn-gold" type="button" id="congrats-close" data-i18n="congrats.close">حسنًا، شكرًا</button>
+    </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/data.js?v=1.0.11"></script>
-<script src="js/pricing.js?v=1.0.11"></script>
-<script src="js/devices.js?v=1.0.11"></script>
-<script src="js/i18n.js?v=1.0.11"></script>
-<script src="js/app.js?v=1.0.11"></script>
+<script src="js/data.js?v=1.0.12"></script>
+<script src="js/pricing.js?v=1.0.12"></script>
+<script src="js/devices.js?v=1.0.12"></script>
+<script src="js/i18n.js?v=1.0.12"></script>
+<script src="js/app.js?v=1.0.12"></script>
 </body>
 </html>

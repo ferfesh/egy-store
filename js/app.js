@@ -244,6 +244,7 @@
     renderEgySpotlight();
     renderChips();
     renderApps();
+    renderCounter();
     updateVersion();
   }
 
@@ -302,10 +303,47 @@
     document.body.style.overflow = 'hidden';
   }
 
-  function openSubscribe(plan) {
-    $('#subscribe-form').elements.plan.value = plan;
+  function openSubscribe() {
+    $('#subscribe-form').hidden = false;
+    $('#congrats').hidden = true;
     $('#subscribe-modal').hidden = false;
     document.body.style.overflow = 'hidden';
+  }
+
+  function renderCounter() {
+    const s = Pricing.stats();
+    const pct = Math.min(100, Math.round((s.count / s.slots) * 100));
+    const num = s.count + ' / ' + s.slots;
+    if ($('#counter-num')) {
+      $('#counter-num').textContent = num;
+      $('#counter-fill').style.width = pct + '%';
+      $('#counter-remaining').textContent = s.count >= s.slots
+        ? t('counter.full') : t('counter.remaining', { n: s.remaining });
+      $('#counter-tiers').innerHTML = [1, 2, 3, 4, 5].map((i) => {
+        const tier = s.tiers[i - 1];
+        const taken = tier ? ' <span class="tier-taken">' + t('counter.taken', { n: tier.taken }) + '</span>' : '';
+        return '<li class="tier-' + i + '">' + esc(t('counter.t' + i)) + taken + '</li>';
+      }).join('');
+    }
+    if ($('#band-num')) {
+      $('#band-num').textContent = num;
+      $('#band-fill').style.width = pct + '%';
+      $('#band-remaining').textContent = s.count >= s.slots
+        ? t('counter.full') : t('counter.remaining', { n: s.remaining });
+    }
+  }
+
+  function showCongrats(sub, exists) {
+    $('#subscribe-form').hidden = true;
+    const box = $('#congrats');
+    box.hidden = false;
+    $('#congrats-rank').textContent = exists ? t('congrats.exists', { rank: sub.rank }) : t('congrats.rank', { rank: sub.rank });
+    const offer = sub.lifetime
+      ? t('congrats.offer', { price: sub.price }) + ' · ' + t('congrats.life')
+      : t('congrats.offer', { price: sub.price }) + ' · ' + t('congrats.plain');
+    $('#congrats-offer').textContent = offer;
+    $('#congrats-next').textContent = t('congrats.next', { date: sub.due });
+    $('#congrats-condition').textContent = t('congrats.condition', { grace: Pricing.get().grace });
   }
 
   function bindEvents() {
@@ -376,15 +414,19 @@
     });
 
     document.querySelectorAll('.price-btn').forEach((btn) =>
-      btn.addEventListener('click', () => openSubscribe(btn.dataset.plan))
+      btn.addEventListener('click', () => openSubscribe())
     );
     $('#subscribe-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const plan = e.target.elements.plan.value;
-      closeModal('#subscribe-modal');
+      const res = Pricing.subscribe(e.target.elements.email.value.trim());
+      if (res.ok || res.reason === 'exists') {
+        showCongrats(res.sub, !res.ok);
+        renderCounter();
+        if (res.ok) toast(t('sub.toast'));
+      }
       e.target.reset();
-      toast(t('sub.toast') + (plan === '1' ? ' ($1)' : ' ($5)'));
     });
+    $('#congrats-close').addEventListener('click', () => closeModal('#subscribe-modal'));
   }
 
   /* ---------- init ---------- */

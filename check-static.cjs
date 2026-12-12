@@ -105,13 +105,24 @@ check('app.js يستخدم I18N.t', appjs.includes('I18N.t(') && appjs.includes(
 console.log('\n[7] الاشتراك والأسعار');
 check('قسم الأسعار موجود', html.includes('id="pricing"'));
 check('عنصرا السعرين مرتبطان بالإعدادات', html.includes('data-i18n="price.num5"') && html.includes('data-i18n="price.num1"'));
-check('عرض أول 1000 مشترك', html.includes('1000'));
+check('الاشتراك سنوي (لا شهري)', i18njs.includes("'price.perYear': '/ سنة'") && !i18njs.includes('/ شهر'));
 check('نافذة الاشتراك مرتبطة بـ app.js', html.includes('subscribe-modal') && appjs.includes('openSubscribe'));
 check('مفاتيح الأسعار مترجمة', i18njs.includes("'price.title':") && i18njs.includes("'sub.title':"));
-check('لوحة تحكم الأسعار موجودة', adminhtml.includes('id="pricing-form"') && ['p-standard','p-launch','p-slots','p-active'].every((id) => adminhtml.includes(id)));
-check(' pricing.js يحفظ ويقرأ الإعدادات', pricingjs.includes('localStorage') && pricingjs.includes('window.Pricing'));
+check('لوحة تحكم الأسعار موجودة', adminhtml.includes('id="pricing-form"') && ['p-yearly','p-launch','p-slots','p-grace','p-active'].every((id) => adminhtml.includes(id)));
+check('pricing.js يحفظ ويقرأ الإعدادات', pricingjs.includes('localStorage') && pricingjs.includes('window.Pricing'));
 check('المتجر يقرأ الإعدادات قبل الترجمة', html.indexOf('pricing.js') < html.indexOf('i18n.js'));
-check('الأسعار قابلة للتحكم (عناصر نائبة)', i18njs.includes('{standard}') && i18njs.includes('{launch}') && i18njs.includes('{slots}'));
+check('الأسعار قابلة للتحكم (عناصر نائبة)', i18njs.includes('{yearly}') && i18njs.includes('{launch}') && i18njs.includes('{slots}'));
+
+/* شرائح العرض والعداد والتهنئة (ضمن قسم الاشتراك) */
+const tiers = [[1, 100, 1], [101, 300, 2], [301, 600, 3], [601, 1000, 4]];
+check('شرائح مدى الحياة 1$/2$/3$/4$', tiers.every(([f, o, pr]) => pricingjs.includes('from: ' + f) && pricingjs.includes('to: ' + o) && pricingjs.includes('price: ' + pr)));
+check('تحديد الشريحة تلقائيًا من الترتيب', pricingjs.includes('tierFor(rank)') || pricingjs.includes('function tierFor'));
+check('مهلة التجديد 30 يومًا قابلة للضبط', pricingjs.includes('grace') && pricingjs.includes("grace: '30'"));
+check('فقدان العرض عند التوقف', pricingjs.includes("'lapsed'") && pricingjs.includes('s.lifetime = false'));
+check('تجميد الاشتراك خلال المهلة', pricingjs.includes("'frozen'"));
+check('شاشة العداد بارزة للزوار', html.includes('id="subscribers"') && html.includes('id="subs-counter"') && appjs.includes('renderCounter'));
+check('رسالة تهنئة بعد التسجيل', html.includes('id="congrats"') && appjs.includes('showCongrats') && i18njs.includes("'congrats.condition':"));
+check('شرط استمرار التجديد واضح للمشترك', i18njs.includes('التجديد مستمرًا ومتتاليًا') || i18njs.includes('continuous and consecutive'));
 
 /* 8) التطبيقات المصرية الحقيقية */
 console.log('\n[8] التطبيقات المصرية والفلاتر');

@@ -5,7 +5,7 @@
  * يُستخدم في المتصفح كمتغير عام، وفي Node عبر module.exports (بطارية الفحص).
  */
 
-const APP_VERSION = '1.0.12';
+const APP_VERSION = '1.0.13';
 if (typeof window !== 'undefined') window.APP_VERSION = APP_VERSION;
 
 const SECTIONS = [

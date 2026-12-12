@@ -299,6 +299,8 @@
   }
 
   function openSubmit() {
+    $('#verify-result').hidden = true;
+    $('#submit-form').hidden = false;
     $('#submit-modal').hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -407,10 +409,29 @@
     );
     $('#submit-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = e.target.elements.appname.value.trim();
-      closeModal('#submit-modal');
-      e.target.reset();
-      toast(t('toast.submit', { name: name }));
+      const f = e.target;
+      const record = Verify.run({
+        appname: f.elements.appname.value, platform: f.elements.platform.value,
+        developer: f.elements.developer.value, email: f.elements.email.value,
+        description: f.elements.description.value
+      }, APPS);
+      f.hidden = true;
+      $('#verify-result').hidden = false;
+      $('#verify-title').textContent = t('ver.title');
+      $('#verify-title').className = 'verify-' + record.level;
+      $('#verify-score').innerHTML = '<b>' + esc(t('ver.' + record.level)) + '</b> · ' + esc(t('ver.score', { score: record.score }));
+      $('#verify-checks').innerHTML = record.results.map((r) =>
+        '<li class="' + (r.ok ? 'ok' : 'bad') + '">' + (r.ok ? '✓' : '✗') + ' ' + esc(t('ver.check.' + r.id)) +
+        (r.detail ? ' <small>' + esc(r.detail) + '</small>' : '') + '</li>'
+      ).join('');
+      $('#verify-cert').textContent = t('ver.cert', { cert: record.cert });
+      f.reset();
+      if (record.level === 'verified') toast(t('toast.submit', { name: record.appname }));
+    });
+    $('#verify-again').addEventListener('click', () => {
+      $('#verify-result').hidden = true;
+      $('#submit-form').hidden = false;
+      $('#submit-form').elements.appname.focus();
     });
 
     document.querySelectorAll('.price-btn').forEach((btn) =>

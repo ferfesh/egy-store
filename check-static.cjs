@@ -20,7 +20,7 @@ console.log('\n🔍 EgyStore — بطارية الفحص الثابتة\n');
 /* 1) الملفات المطلوبة */
 console.log('[1] الملفات المطلوبة');
 const required = [
-  'index.html', 'admin.html', 'server.cjs', 'PORT.md', 'css/style.css', 'js/data.js', 'js/pricing.js', 'js/devices.js', 'js/i18n.js', 'js/app.js', 'version.json',
+  'index.html', 'admin.html', 'server.cjs', 'PORT.md', 'css/style.css', 'js/data.js', 'js/pricing.js', 'js/devices.js', 'js/verify.js', 'js/i18n.js', 'js/app.js', 'version.json',
   'assets/logo/egy-store-logo.svg', 'assets/logo/egy-store-logo-ar.svg', 'assets/logo/egy-store-icon.svg',
   'assets/logo/logo-showcase.html',
   '_docs/SITE-MAP.md', '_docs/REQUESTS-ARCHIVE.md', 'AGENTS.md'
@@ -144,8 +144,19 @@ check('شريط النظام في الصفحة', html.includes('id="os-strip"') 
 check('app.js يفلتر بحسب النظام المختار', appjs.includes('state.os') && appjs.includes("a.cat === state.os"));
 check('مفاتيح الأجهزة مترجمة', i18njs.includes("'os.youAre':") && i18njs.includes("'os.signIn':"));
 
+/* 10) التحقق التلقائي من التطبيقات */
+console.log('\n[10] التحقق التلقائي من التطبيقات');
+const verifyjs = read('js/verify.js');
+const checkCount = (verifyjs.match(/\{ id: '/g) || []).length;
+check('verify.js موجود ويفحص (' + checkCount + ' فحوص)', verifyjs.includes('window.Verify') && checkCount >= 8);
+check('قرارات التحقق الثلاثة', ['verified', 'review', 'rejected'].every((k) => verifyjs.includes("'" + k + "'")));
+check('فحص التكرار والمحتوى المشبوه', verifyjs.includes("'unique'") && verifyjs.includes("'spam'") && verifyjs.includes("'markup'"));
+check('نموذج التقديم فيه بريد ومخرجات تحقق', html.includes('name="email"') && html.includes('id="verify-result"'));
+check('app.js يشغّل التحقق ويحفظ الطلب', appjs.includes('Verify.run') && verifyjs.includes("'egystore-submissions'"));
+check('مفاتيح التحقق مترجمة', i18njs.includes("'ver.check.name':") && i18njs.includes("'ver.verified':"));
+
 /* 9) قواعد الوثائق */
-console.log('\n[10] قواعد التوثيق');
+console.log('\n[11] قواعد التوثيق');
 const docs = ['_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'].map(read).join('\n');
 check('لا عنوان 127.0.0.1:9xxx في الوثائق', !/127\.0\.0\.1:9\d{3}/.test(docs));
 check('الدومين المحلي موثّق في PORT.md', read('PORT.md').includes('http://egy-store.test'));
@@ -153,8 +164,8 @@ check('خادم node متوافق مع المُشغّل الموحّد', read('s
 check('R-001 مسجّل في الأرشيف', read('_docs/REQUESTS-ARCHIVE.md').includes('R-001'));
 check('الخريطة تحتوي سجل تعديلات', read('_docs/SITE-MAP.md').includes('سجل التعديلات'));
 
-/* 11) نظافة النصوص */
-console.log('\n[11] نظافة النصوص');
+/* 12) نظافة النصوص */
+console.log('\n[12] نظافة النصوص');
 const textFiles = ['index.html','admin.html','js/app.js','js/i18n.js','js/pricing.js','js/data.js','css/style.css','assets/logo/logo-showcase.html','assets/logo/egy-store-logo.svg','assets/logo/egy-store-logo-ar.svg','assets/logo/egy-store-icon.svg','_docs/SITE-MAP.md','_docs/REQUESTS-ARCHIVE.md','AGENTS.md'];
 const dirty = textFiles.filter((f) => /[\u4e00-\u9fff]/.test(read(f)));
 check('لا أحرف غريبة دخيلة في الملفات', dirty.length === 0, dirty.join(', '));

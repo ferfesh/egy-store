@@ -297,6 +297,22 @@ section{scroll-margin-top:92px}
 .counter-tiers .tier-taken{color:var(--mut);font-size:11px;margin-inline-start:6px}
 .counter-tiers .tier-1{border-color:rgba(242,193,78,.4)}
 .rank-note{color:var(--mut);font-size:12px;margin:0}
+
+/* ---------- automatic verification ---------- */
+.verify-result{display:grid;gap:10px}
+.verify-result h4{margin:0;font-size:19px}
+.verify-result h4.verify-verified{color:var(--teal)}
+.verify-result h4.verify-review{color:var(--gold)}
+.verify-result h4.verify-rejected{color:#FF8A75}
+.verify-score{font-size:14px;color:var(--mut)}
+.verify-score b{color:var(--ink)}
+.verify-checks{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:13px}
+.verify-checks li{padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.verify-checks li.ok{border-color:rgba(95,224,206,.3)}
+.verify-checks li.ok::first-letter{color:var(--teal)}
+.verify-checks li.bad{border-color:rgba(255,138,117,.45);color:#FFB4A5}
+.verify-checks small{color:var(--mut)}
+.verify-cert{color:var(--mut);font-size:12px;letter-spacing:.5px;margin:0 0 6px}
 .congrats{display:grid;gap:8px;text-align:center;padding:6px 0}
 .congrats h4{margin:0;font-size:22px;color:var(--gold)}
 .congrats-rank{font-weight:800;font-size:16px;margin:0}
